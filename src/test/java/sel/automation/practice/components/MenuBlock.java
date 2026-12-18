@@ -1,11 +1,10 @@
 package sel.automation.practice.components;
 
-import com.codeborne.selenide.ElementsContainer;
 import org.openqa.selenium.By;
 
 import static com.codeborne.selenide.Selenide.*;
 
-public class MenuBlock extends ElementsContainer {
+public class MenuBlock {
 
     private static final By LOGIN  = By.cssSelector(".login");
     private static final By WOMEN_MENU  = By.cssSelector(".sf-menu > li:nth-child(1) > a:nth-child(1)");
