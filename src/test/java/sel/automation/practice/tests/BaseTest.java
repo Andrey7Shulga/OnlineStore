@@ -6,18 +6,15 @@ import io.github.bonigarcia.wdm.WebDriverManager;
 import org.apache.log4j.BasicConfigurator;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
-import org.testng.annotations.AfterClass;
-import org.testng.annotations.BeforeClass;
-import org.testng.annotations.Listeners;
-import sel.automation.practice.listeners.TestListener;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 
-@Listeners(TestListener.class)
 public class BaseTest {
 
     protected WebDriver driver;
 
 
-    @BeforeClass(alwaysRun = true)
+    @BeforeEach
     public void setup() {
         //Log4J configuration
         BasicConfigurator.configure();
@@ -32,7 +29,7 @@ public class BaseTest {
         driver.manage().window().maximize();
     }
 
-    @AfterClass
+    @AfterEach
     public void quitForever() {
 
         if (driver != null) {
@@ -41,5 +38,4 @@ public class BaseTest {
         }
 
     }
-
 }
