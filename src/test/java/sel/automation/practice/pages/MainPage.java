@@ -4,11 +4,9 @@ import com.codeborne.selenide.Condition;
 import com.codeborne.selenide.SelenideElement;
 import sel.automation.practice.components.MenuBlock;
 import sel.automation.practice.components.PageHelper;
-
 import java.util.ArrayList;
 
 import static com.codeborne.selenide.Selenide.*;
-import static org.testng.Assert.assertEquals;
 
 public class MainPage {
 
@@ -42,13 +40,8 @@ public class MainPage {
 
     }
 
-    public MainPage isLoginCorrect(String expectedLogin) {
-        //get the logged user's name
-        String currentLogin = ph.getTextFromCssElement(".account > span:nth-child(1)");
-
-        assertEquals(expectedLogin, currentLogin);
-
-        return page(MainPage.class);
+    public String getCurrentLogin() {
+        return ph.getTextFromCssElement(".account > span:nth-child(1)");
     }
 
 
@@ -179,10 +172,8 @@ public class MainPage {
     }
 
 
-    public MainPage checkItemAndCartLists() {
-
-        assertEquals(getItemList(), getCartList());
-        return page(MainPage.class);
+    public ArrayList<String> getItemAndCartLists() {
+        return getCartList();
     }
 
 
