@@ -67,8 +67,8 @@ public class Shopping extends BaseTest {
 
         assertEquals(itemNumbers, cartPage.totalNumberOfOrders());
 
+        assertEquals(mainPage.getCartList(), cartPage.getOrderList());
         enterToCartPage()
-                .checkCartAndOrderLists()
                 .payByBankWireClick();
 
         assertEquals(cartPage.totalSumCounting(), cartPage.totalUserCost());

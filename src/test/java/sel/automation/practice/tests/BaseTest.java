@@ -8,7 +8,10 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.extension.ExtendWith;
+import sel.automation.practice.listeners.TestWatcherExtension;
 
+@ExtendWith(TestWatcherExtension.class)
 public class BaseTest {
 
     protected WebDriver driver;

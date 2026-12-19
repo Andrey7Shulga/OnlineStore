@@ -2,11 +2,9 @@ package sel.automation.practice.pages;
 
 import org.apache.commons.math3.util.Precision;
 import sel.automation.practice.components.PageHelper;
-
 import java.util.ArrayList;
 
 import static com.codeborne.selenide.Selenide.*;
-import static org.testng.Assert.assertEquals;
 
 public class CartPage {
 
@@ -133,10 +131,8 @@ public class CartPage {
 
     public CartPage checkCartAndOrderLists() {
 
-        assertEquals(mp.getCartList(), getOrderList());
         return page(CartPage.class);
     }
-
 
     public float totalSumCounting() {
 
