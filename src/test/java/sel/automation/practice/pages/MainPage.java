@@ -10,7 +10,7 @@ import static com.codeborne.selenide.Selenide.*;
 
 public class MainPage {
 
-    private MenuBlock menublock;
+    private MenuBlock menublock = new MenuBlock();
     private PageHelper ph = new PageHelper();
 
     public  static final ArrayList<String> itemList = new ArrayList<>();

@@ -2,8 +2,6 @@ package sel.automation.practice.tests;
 
 import com.codeborne.selenide.Configuration;
 import com.codeborne.selenide.WebDriverRunner;
-import io.github.bonigarcia.wdm.WebDriverManager;
-import org.apache.log4j.BasicConfigurator;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.junit.jupiter.api.AfterEach;
@@ -19,13 +17,9 @@ public class BaseTest {
 
     @BeforeEach
     public void setup() {
-        //Log4J configuration
-        BasicConfigurator.configure();
-
         Configuration.timeout = 10000;
 
         //WebDriver setup
-        WebDriverManager.chromedriver().setup();
         driver = new ChromeDriver();
 
         WebDriverRunner.setWebDriver(driver);
