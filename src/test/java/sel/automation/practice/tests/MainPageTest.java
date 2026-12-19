@@ -23,28 +23,20 @@ class MainPageTest extends BaseTest {
 
     @Test
     void signInLinkShouldOpenLoginPage() {
-        MainPage mainPage = MainPage.openHomePage();
+        MainPage.openHomePage().clickSignIn();
 
-        mainPage.clickSignIn();
-
-        System.out.println("Current URL: " + webdriver().driver().url());
-        System.out.println("Page title: " + title());
+        assertTrue(
+                webdriver().driver().url().contains("/customer/account/login"),
+                "Login page should be opened after clicking Sign In"
+        );
     }
-
 
     @Test
     void loginPageShouldDisplayLoginForm() {
+
         MainPage.openHomePage().clickSignIn();
 
         LoginPage loginPage = page(LoginPage.class);
-
-        $$("input").forEach(input ->
-                System.out.println(
-                        "INPUT: id=" + input.getAttribute("id")
-                                + ", name=" + input.getAttribute("name")
-                                + ", type=" + input.getAttribute("type")
-                )
-        );
 
         assertAll(
                 () -> assertTrue(loginPage.isEmailFieldDisplayed()),

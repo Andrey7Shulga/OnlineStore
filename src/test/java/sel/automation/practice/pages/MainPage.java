@@ -4,8 +4,7 @@ import static com.codeborne.selenide.Selenide.*;
 
 public class MainPage {
 
-    private static final String BASE_URL =
-            "https://demo.mage-os.org/";
+    private static final String BASE_URL = "https://demo.mage-os.org/";
 
     public static MainPage openHomePage() {
         open(BASE_URL);
