@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Test;
 import sel.automation.practice.pages.CartPage;
 import sel.automation.practice.pages.MainPage;
 
+import static com.codeborne.selenide.Selenide.open;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static sel.automation.practice.pages.CartPage.enterToCartPage;
 import static sel.automation.practice.pages.CartPage.orderTotalCost;
@@ -26,7 +27,7 @@ public class Shopping extends BaseTest {
     @Test
     public void chain() {
 
-        driver.get(url);
+        open(url);
 
         enterToMainPage()
                 .logIn(myLogIn, myPassword);
