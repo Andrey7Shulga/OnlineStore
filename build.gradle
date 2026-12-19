@@ -26,6 +26,11 @@ dependencies {
 
 test {
     useJUnitPlatform()
+
+    testLogging {
+        events "started", "passed", "failed", "skipped"
+        showStandardStreams = true
+    }
 }
 
 tasks.withType(JavaCompile).configureEach {
