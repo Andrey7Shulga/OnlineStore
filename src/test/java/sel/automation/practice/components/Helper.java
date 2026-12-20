@@ -1,6 +1,9 @@
 package sel.automation.practice.components;
 
 import java.security.SecureRandom;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 public class Helper {
 
@@ -43,29 +46,20 @@ public class Helper {
             throw new IllegalArgumentException("Password length must be at least 8");
         }
 
-        StringBuilder password = new StringBuilder(length);
+        List<String> characters = new ArrayList<>(length);
+        List.of(UPPERCASE, LOWERCASE, DIGITS, SPECIAL_CHARACTERS)
+                .forEach(group -> characters.add(randomChar(group)));
 
-        password.append(UPPERCASE.charAt(RANDOM.nextInt(UPPERCASE.length())));
-        password.append(LOWERCASE.charAt(RANDOM.nextInt(LOWERCASE.length())));
-        password.append(DIGITS.charAt(RANDOM.nextInt(DIGITS.length())));
-        password.append(SPECIAL_CHARACTERS.charAt(
-                RANDOM.nextInt(SPECIAL_CHARACTERS.length())
-        ));
-
-        password.append(
-                generateRandomString(RANDOM_CHARACTERS, length - 4)
-        );
-
-        char[] characters = password.toString().toCharArray();
-
-        for (int i = characters.length - 1; i > 0; i--) {
-            int j = RANDOM.nextInt(i + 1);
-
-            char temp = characters[i];
-            characters[i] = characters[j];
-            characters[j] = temp;
+        while (characters.size() < length) {
+            characters.add(randomChar(RANDOM_CHARACTERS));
         }
 
-        return new String(characters);
+        Collections.shuffle(characters, RANDOM);
+
+        return String.join("", characters);
+    }
+
+    private String randomChar(String source) {
+        return String.valueOf(source.charAt(RANDOM.nextInt(source.length())));
     }
 }
