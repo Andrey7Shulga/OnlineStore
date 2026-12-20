@@ -11,8 +11,6 @@ public class LoginPage {
     private static final String EMAIL_VALIDATION_MESSAGE = "#email-error";
     private static final String PASSWORD_VALIDATION_MESSAGE = "#password-error";
     private static final String LOGIN_ERROR_MESSAGE = ".message-error";
-    private static final String INVALID_CREDENTIALS_MESSAGE =
-            "The account sign-in was incorrect or your account is disabled temporarily. Please wait and try again later.";
 
     public boolean isEmailFieldDisplayed() {
         return $(EMAIL_FIELD).isDisplayed();

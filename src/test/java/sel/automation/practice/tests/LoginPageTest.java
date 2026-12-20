@@ -1,5 +1,6 @@
 package sel.automation.practice.tests;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import sel.automation.practice.components.Helper;
 import sel.automation.practice.pages.LoginPage;
@@ -17,13 +18,16 @@ class LoginPageTest extends BaseTest {
             "The account sign-in was incorrect or your account is disabled temporarily. Please wait and try again later.";
 
     private final Helper hp = new Helper();
+    private LoginPage loginPage;
+
+    @BeforeEach
+    public void goToLoginPage() {
+        MainPage.openHomePage().clickSignIn();
+        loginPage = page(LoginPage.class);
+    }
 
     @Test
     void loginPageShouldDisplayLoginForm() {
-        MainPage.openHomePage().clickSignIn();
-
-        LoginPage loginPage = page(LoginPage.class);
-
         assertAll(
                 () -> assertTrue(loginPage.isEmailFieldDisplayed()),
                 () -> assertTrue(loginPage.isPasswordFieldDisplayed()),
@@ -33,10 +37,6 @@ class LoginPageTest extends BaseTest {
 
     @Test
     void loginFormShouldAcceptCredentials() {
-        MainPage.openHomePage().clickSignIn();
-
-        LoginPage loginPage = page(LoginPage.class);
-
         String email = "test@example.com";
         String password = "TestPassword123";
 
@@ -52,10 +52,6 @@ class LoginPageTest extends BaseTest {
 
     @Test
     void showPasswordCheckboxShouldRevealPassword() {
-        MainPage.openHomePage().clickSignIn();
-
-        LoginPage loginPage = page(LoginPage.class);
-
         loginPage.setPassword("TestPassword123");
         loginPage.showPassword();
 
@@ -68,10 +64,6 @@ class LoginPageTest extends BaseTest {
 
     @Test
     void emptyLoginFormShouldDisplayValidationMessages() {
-        MainPage.openHomePage().clickSignIn();
-
-        LoginPage loginPage = page(LoginPage.class);
-
         loginPage.clickSignIn();
 
         assertAll(
@@ -88,10 +80,6 @@ class LoginPageTest extends BaseTest {
 
     @Test
     void invalidEmailShouldDisplayValidationMessage() {
-        MainPage.openHomePage().clickSignIn();
-
-        LoginPage loginPage = page(LoginPage.class);
-
         loginPage.setEmail(hp.generateRandomString(11));
         loginPage.clickSignIn();
 
@@ -103,10 +91,6 @@ class LoginPageTest extends BaseTest {
 
     @Test
     void validEmailWithEmptyPasswordShouldDisplayPasswordValidationMessage() {
-        MainPage.openHomePage().clickSignIn();
-
-        LoginPage loginPage = page(LoginPage.class);
-
         loginPage.setEmail(hp.generateValidEmail());
         loginPage.clickSignIn();
 
@@ -124,10 +108,6 @@ class LoginPageTest extends BaseTest {
 
     @Test
     void emptyEmailWithValidPasswordShouldDisplayEmailValidationMessage() {
-        MainPage.openHomePage().clickSignIn();
-
-        LoginPage loginPage = page(LoginPage.class);
-
         loginPage.setPassword("TestPassword123");
         loginPage.clickSignIn();
 
@@ -145,10 +125,6 @@ class LoginPageTest extends BaseTest {
 
     @Test
     void emailValidationMessageShouldDisappearAfterCorrection() {
-        MainPage.openHomePage().clickSignIn();
-
-        LoginPage loginPage = page(LoginPage.class);
-
         loginPage.setEmail(hp.generateRandomString(8));
         loginPage.clickSignIn();
 
@@ -168,10 +144,6 @@ class LoginPageTest extends BaseTest {
 
     @Test
     void invalidCredentialsShouldDisplayLoginErrorMessage() {
-        MainPage.openHomePage().clickSignIn();
-
-        LoginPage loginPage = page(LoginPage.class);
-
         loginPage.setEmail(hp.generateValidEmail())
                 .setPassword(hp.generateRandomString(11))
                 .clickSignIn();
