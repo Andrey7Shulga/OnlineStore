@@ -25,6 +25,10 @@ public class Helper {
             throw new IllegalArgumentException("Length must be greater than zero");
         }
 
+        if (characters == null || characters.isEmpty()) {
+            throw new IllegalArgumentException("Characters must not be null or empty");
+        }
+
         StringBuilder result = new StringBuilder(length);
 
         for (int i = 0; i < length; i++) {

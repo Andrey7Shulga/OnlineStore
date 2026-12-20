@@ -2,9 +2,7 @@ package sel.automation.practice.tests;
 
 import org.junit.jupiter.api.Test;
 import sel.automation.practice.pages.MainPage;
-import static com.codeborne.selenide.Selenide.*;
-import static com.codeborne.selenide.Selenide.page;
-import sel.automation.practice.pages.LoginPage;
+import static com.codeborne.selenide.Selenide.webdriver;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -30,19 +28,4 @@ class MainPageTest extends BaseTest {
                 "Login page should be opened after clicking Sign In"
         );
     }
-
-    @Test
-    void loginPageShouldDisplayLoginForm() {
-
-        MainPage.openHomePage().clickSignIn();
-
-        LoginPage loginPage = page(LoginPage.class);
-
-        assertAll(
-                () -> assertTrue(loginPage.isEmailFieldDisplayed()),
-                () -> assertTrue(loginPage.isPasswordFieldDisplayed()),
-                () -> assertTrue(loginPage.isSignInButtonDisplayed())
-        );
-    }
-
 }

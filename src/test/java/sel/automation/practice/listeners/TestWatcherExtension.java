@@ -29,7 +29,11 @@ public class TestWatcherExtension
 
     @Override
     public void testAborted(ExtensionContext context, Throwable cause) {
-        logger.info("Test aborted: {}", context.getDisplayName());
+        logger.warn(
+                "Test aborted: {}",
+                context.getDisplayName(),
+                cause
+        );
     }
 
     @Override

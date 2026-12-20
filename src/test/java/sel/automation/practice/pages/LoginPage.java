@@ -1,5 +1,9 @@
 package sel.automation.practice.pages;
 
+import com.codeborne.selenide.Condition;
+
+import static com.codeborne.selenide.Condition.text;
+import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.*;
 
 public class LoginPage {
@@ -55,19 +59,27 @@ public class LoginPage {
     }
 
     public String getEmailValidationMessage() {
-        return $(EMAIL_VALIDATION_MESSAGE).getText();
+        return $(EMAIL_VALIDATION_MESSAGE)
+                .shouldBe(visible)
+                .shouldNotBe(Condition.empty)
+                .getText();
     }
 
     public String getPasswordValidationMessage() {
-        return $(PASSWORD_VALIDATION_MESSAGE).getText();
+        return $(PASSWORD_VALIDATION_MESSAGE)
+                .shouldBe(visible)
+                .shouldNotBe(Condition.empty)
+                .getText();
     }
 
     public boolean isEmailValidationMessageDisplayed() {
-        return $(EMAIL_VALIDATION_MESSAGE).exists();
+        return $(EMAIL_VALIDATION_MESSAGE).exists()
+                && $(EMAIL_VALIDATION_MESSAGE).isDisplayed();
     }
 
     public boolean isPasswordValidationMessageDisplayed() {
-        return $(PASSWORD_VALIDATION_MESSAGE).exists();
+        return $(PASSWORD_VALIDATION_MESSAGE).exists()
+                && $(PASSWORD_VALIDATION_MESSAGE).isDisplayed();
     }
 
     public String getLoginErrorMessage() {
