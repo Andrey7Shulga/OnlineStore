@@ -1,5 +1,6 @@
 package sel.automation.practice.tests;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import sel.automation.practice.pages.LoginPage;
 import sel.automation.practice.pages.MainPage;
@@ -9,17 +10,19 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class RegisteredCustomerTest extends RegisteredCustomerBaseTest {
 
-    @Test
-    void shouldLoginWithRegisteredCustomer() {
+
+    @BeforeEach
+    void registerUser() {
         MainPage.openHomePage().clickSignIn();
-
         LoginPage loginPage = page(LoginPage.class);
-
         loginPage
                 .setEmail(registeredUser.email())
                 .setPassword(registeredUser.password())
                 .clickSignIn();
+    }
 
+    @Test
+    void shouldLoginWithRegisteredCustomer() {
         assertEquals(
                 "Welcome, " + registeredUser.firstName() + " " + registeredUser.lastName() + "!",
                 MainPage.openHomePage().getLoggedInCustomerName(),
@@ -29,17 +32,7 @@ public class RegisteredCustomerTest extends RegisteredCustomerBaseTest {
 
     @Test
     void shouldLogoutRegisteredCustomer() {
-        MainPage.openHomePage().clickSignIn();
-
-        LoginPage loginPage = page(LoginPage.class);
-
-        loginPage
-                .setEmail(registeredUser.email())
-                .setPassword(registeredUser.password())
-                .clickSignIn();
-
         MainPage mainPage = MainPage.openHomePage();
-
         mainPage.clickCustomerMenu();
         mainPage.clickSignOut();
 
@@ -57,23 +50,12 @@ public class RegisteredCustomerTest extends RegisteredCustomerBaseTest {
 
     @Test
     void shouldLoginAgainAfterLogout() {
-        MainPage.openHomePage().clickSignIn();
-
-        LoginPage loginPage = page(LoginPage.class);
-
-        loginPage
-                .setEmail(registeredUser.email())
-                .setPassword(registeredUser.password())
-                .clickSignIn();
-
         MainPage mainPage = MainPage.openHomePage();
-
         mainPage.clickCustomerMenu();
         mainPage.clickSignOut();
-
         mainPage.clickSignIn();
 
-        loginPage = page(LoginPage.class);
+        LoginPage loginPage = page(LoginPage.class);
 
         loginPage
                 .setEmail(registeredUser.email())

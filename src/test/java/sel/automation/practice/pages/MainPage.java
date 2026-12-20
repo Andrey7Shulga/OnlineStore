@@ -7,6 +7,7 @@ public class MainPage {
 
     private static final String BASE_URL = "https://demo.mage-os.org/";
     private static final String CUSTOMER_MENU = ".customer-welcome";
+    private static final String CUSTOMER_LOGIN = "a[href*='customer/account/login']";
     private static final String CUSTOMER_LOGOUT = "a[href*='customer/account/logout']";
     private static final String SIGN_IN_LINK = ".authorization-link a";
 
@@ -24,7 +25,7 @@ public class MainPage {
     }
 
     public void clickSignIn() {
-        $("a[href*='customer/account/login']").click();
+        $(CUSTOMER_LOGIN).click();
     }
 
     public String getLoggedInCustomerName() {
