@@ -20,7 +20,7 @@ public class Helper {
         return generateRandomString(RANDOM_CHARACTERS, length);
     }
 
-    private String generateRandomString(String characters, int length) {
+    public String generateRandomString(String characters, int length) {
         if (length <= 0) {
             throw new IllegalArgumentException("Length must be greater than zero");
         }
