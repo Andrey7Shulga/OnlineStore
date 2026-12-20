@@ -1,7 +1,7 @@
 package sel.automation.practice.tests;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import sel.automation.practice.components.Helper;
 import sel.automation.practice.dto.TestUser;
 import sel.automation.practice.pages.LoginPage;
 import sel.automation.practice.pages.MainPage;
@@ -11,23 +11,16 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class RegisteredCustomerTest extends RegisteredCustomerBaseTest {
 
-    @BeforeEach
-    void registerUser() {
-        MainPage.openHomePage().clickSignIn();
-        LoginPage loginPage = page(LoginPage.class);
-        loginPage
-                .setEmail(registeredUser.email())
-                .setPassword(registeredUser.password())
-                .clickSignIn();
-    }
-
     @Test
     void shouldLoginWithRegisteredCustomer() {
+        loginAsRegisteredCustomer();
         assertCustomerIsLoggedIn(registeredUser);
     }
 
     @Test
     void shouldLogoutRegisteredCustomer() {
+        loginAsRegisteredCustomer();
+
         MainPage mainPage = MainPage.openHomePage();
         mainPage.clickCustomerMenu();
         mainPage.clickSignOut();
@@ -46,18 +39,40 @@ public class RegisteredCustomerTest extends RegisteredCustomerBaseTest {
 
     @Test
     void shouldLoginAgainAfterLogout() {
+        loginAsRegisteredCustomer();
+
         MainPage mainPage = MainPage.openHomePage();
         mainPage.clickCustomerMenu();
         mainPage.clickSignOut();
-        mainPage.clickSignIn();
 
+        loginAsRegisteredCustomer();
+
+        assertCustomerIsLoggedIn(registeredUser);
+    }
+
+    @Test
+    void shouldNotLoginWithIncorrectPassword() {
+        MainPage.openHomePage().clickSignIn();
         LoginPage loginPage = page(LoginPage.class);
         loginPage
                 .setEmail(registeredUser.email())
-                .setPassword(registeredUser.password())
+                .setPassword(new Helper().generateRandomString(20))
                 .clickSignIn();
 
-        assertCustomerIsLoggedIn(registeredUser);
+        assertEquals(
+                "The account sign-in was incorrect or your account is disabled temporarily. Please wait and try again later.",
+                loginPage.getLoginErrorMessage(),
+                "Error message should be displayed for incorrect password"
+        );
+    }
+
+    private void loginAsRegisteredCustomer() {
+        MainPage.openHomePage().clickSignIn();
+
+        page(LoginPage.class)
+                .setEmail(registeredUser.email())
+                .setPassword(registeredUser.password())
+                .clickSignIn();
     }
 
     private void assertCustomerIsLoggedIn(TestUser registeredUser) {
