@@ -1,5 +1,6 @@
 package sel.automation.practice.pages;
 
+import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Selenide.*;
 
 public class MainPage {
@@ -21,5 +22,11 @@ public class MainPage {
 
     public void clickSignIn() {
         $("a[href*='customer/account/login']").click();
+    }
+
+    public String getLoggedInCustomerName() {
+        return $(".logged-in")
+                .shouldHave(text("Welcome"))
+                .getText();
     }
 }
