@@ -137,4 +137,27 @@ class LoginPageTest extends BaseTest {
                 )
         );
     }
+
+    @Test
+    void emailValidationMessageShouldDisappearAfterCorrection() {
+        MainPage.openHomePage().clickSignIn();
+
+        LoginPage loginPage = page(LoginPage.class);
+
+        loginPage.setEmail("invalid-email");
+        loginPage.clickSignIn();
+
+        assertEquals(
+                INVALID_EMAIL_MESSAGE,
+                loginPage.getEmailValidationMessage()
+        );
+
+        loginPage.setEmail("test@example.com");
+        loginPage.clickSignIn();
+
+        assertFalse(
+                loginPage.isEmailValidationMessageDisplayed(),
+                "Email validation message should disappear after correction"
+        );
+    }
 }
