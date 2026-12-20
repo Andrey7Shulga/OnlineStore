@@ -2,6 +2,7 @@ package sel.automation.practice.tests;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import sel.automation.practice.dto.TestUser;
 import sel.automation.practice.pages.LoginPage;
 import sel.automation.practice.pages.MainPage;
 
@@ -9,7 +10,6 @@ import static com.codeborne.selenide.Selenide.page;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class RegisteredCustomerTest extends RegisteredCustomerBaseTest {
-
 
     @BeforeEach
     void registerUser() {
@@ -23,11 +23,7 @@ public class RegisteredCustomerTest extends RegisteredCustomerBaseTest {
 
     @Test
     void shouldLoginWithRegisteredCustomer() {
-        assertEquals(
-                "Welcome, " + registeredUser.firstName() + " " + registeredUser.lastName() + "!",
-                MainPage.openHomePage().getLoggedInCustomerName(),
-                "Registered customer should be logged in"
-        );
+        assertCustomerIsLoggedIn(registeredUser);
     }
 
     @Test
@@ -56,16 +52,19 @@ public class RegisteredCustomerTest extends RegisteredCustomerBaseTest {
         mainPage.clickSignIn();
 
         LoginPage loginPage = page(LoginPage.class);
-
         loginPage
                 .setEmail(registeredUser.email())
                 .setPassword(registeredUser.password())
                 .clickSignIn();
 
+        assertCustomerIsLoggedIn(registeredUser);
+    }
+
+    private void assertCustomerIsLoggedIn(TestUser registeredUser) {
         assertEquals(
                 "Welcome, " + registeredUser.firstName() + " " + registeredUser.lastName() + "!",
                 MainPage.openHomePage().getLoggedInCustomerName(),
-                "Registered customer should be able to log in again after logout"
+                "Registered customer should be logged in"
         );
     }
 }

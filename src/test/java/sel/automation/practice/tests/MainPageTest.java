@@ -12,11 +12,10 @@ class MainPageTest extends BaseTest {
     void homePageShouldBeOpened() {
         MainPage mainPage = MainPage.openHomePage();
 
-        assertTrue(mainPage.isLogoDisplayed(),
-                "Mage-OS logo should be displayed");
-
-        assertFalse(mainPage.getPageTitle().isBlank(),
-                "Page title should not be empty");
+        assertAll(
+                () -> assertTrue(mainPage.isLogoDisplayed(), "Mage-OS logo should be displayed"),
+                () -> assertFalse(mainPage.getPageTitle().isBlank(), "Page title should not be empty")
+        );
     }
 
     @Test
