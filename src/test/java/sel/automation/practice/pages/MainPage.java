@@ -10,6 +10,8 @@ public class MainPage {
     private static final String CUSTOMER_LOGIN = "a[href*='customer/account/login']";
     private static final String CUSTOMER_LOGOUT = "a[href*='customer/account/logout']";
     private static final String SIGN_IN_LINK = ".authorization-link a";
+    private static final String SIGN_OUT_LINK_XPATH =
+            "//div[@class='customer-menu' and @aria-hidden='false']//a[normalize-space()='Sign Out']";
 
     public static MainPage openHomePage() {
         open(BASE_URL);
@@ -48,5 +50,9 @@ public class MainPage {
 
     public boolean isSignInLinkDisplayed() {
         return $(SIGN_IN_LINK).isDisplayed();
+    }
+
+    public boolean isSignOutLinkDisplayed() {
+        return $x(SIGN_OUT_LINK_XPATH).isDisplayed();
     }
 }

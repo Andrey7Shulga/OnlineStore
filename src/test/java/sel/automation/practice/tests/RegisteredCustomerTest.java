@@ -14,7 +14,7 @@ public class RegisteredCustomerTest extends RegisteredCustomerBaseTest {
     @Test
     void shouldLoginWithRegisteredCustomer() {
         loginAsRegisteredCustomer();
-        assertCustomerIsLoggedIn(registeredUser);
+        assertCustomerIsLoggedIn(registeredUser, page(MainPage.class));
     }
 
     @Test
@@ -47,7 +47,7 @@ public class RegisteredCustomerTest extends RegisteredCustomerBaseTest {
 
         loginAsRegisteredCustomer();
 
-        assertCustomerIsLoggedIn(registeredUser);
+        assertCustomerIsLoggedIn(registeredUser, mainPage);
     }
 
     @Test
@@ -75,11 +75,17 @@ public class RegisteredCustomerTest extends RegisteredCustomerBaseTest {
                 .clickSignIn();
     }
 
-    private void assertCustomerIsLoggedIn(TestUser registeredUser) {
+    private void assertCustomerIsLoggedIn(TestUser registeredUser, MainPage mainPage) {
         assertEquals(
                 "Welcome, " + registeredUser.firstName() + " " + registeredUser.lastName() + "!",
-                MainPage.openHomePage().getLoggedInCustomerName(),
+                mainPage.getLoggedInCustomerName(),
                 "Registered customer should be logged in"
+        );
+
+        mainPage.clickCustomerMenu();
+        assertTrue(
+                mainPage.isSignOutLinkDisplayed(),
+                "Sign Out link should be displayed for logged-in customer"
         );
     }
 }
