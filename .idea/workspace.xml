@@ -22,8 +22,11 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="fd23d513-b8a4-498d-b85e-0e5bc1826e5e" name="Default Changelist" comment="add tests">
+    <list default="true" id="fd23d513-b8a4-498d-b85e-0e5bc1826e5e" name="Default Changelist" comment="update LoginPageTest">
+      <change afterPath="$PROJECT_DIR$/src/test/java/sel/automation/practice/components/Helper.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/sel/automation/practice/components/PageHelper.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/sel/automation/practice/pages/CartPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/sel/automation/practice/pages/CartPage.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/test/java/sel/automation/practice/pages/LoginPage.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/sel/automation/practice/pages/LoginPage.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/test/java/sel/automation/practice/tests/LoginPageTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/sel/automation/practice/tests/LoginPageTest.java" afterDir="false" />
     </list>
@@ -98,6 +101,8 @@
     "Gradle.LoginPageTest.emailValidationMessageShouldDisappearAfterCorrection.executor": "Run",
     "Gradle.LoginPageTest.emptyEmailWithValidPasswordShouldDisplayEmailValidationMessage.executor": "Run",
     "Gradle.LoginPageTest.emptyLoginFormShouldDisplayValidationMessages.executor": "Run",
+    "Gradle.LoginPageTest.executor": "Run",
+    "Gradle.LoginPageTest.invalidCredentialsShouldDisplayLoginErrorMessage.executor": "Run",
     "Gradle.LoginPageTest.invalidEmailShouldDisplayValidationMessage.executor": "Run",
     "Gradle.LoginPageTest.loginFormShouldAcceptCredentials.executor": "Run",
     "Gradle.LoginPageTest.loginPageShouldDisplayLoginForm.executor": "Run",
@@ -196,6 +201,30 @@
       <RunAsTest>true</RunAsTest>
       <method v="2" />
     </configuration>
+    <configuration name="LoginPageTest.invalidCredentialsShouldDisplayLoginErrorMessage" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
+      <ExternalSystemSettings>
+        <option name="executionName" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$" />
+        <option name="externalSystemIdString" value="GRADLE" />
+        <option name="scriptParameters" value="" />
+        <option name="taskDescriptions">
+          <list />
+        </option>
+        <option name="taskNames">
+          <list>
+            <option value=":test" />
+            <option value="--tests" />
+            <option value="&quot;sel.automation.practice.tests.LoginPageTest.invalidCredentialsShouldDisplayLoginErrorMessage&quot;" />
+          </list>
+        </option>
+        <option name="vmOptions" />
+      </ExternalSystemSettings>
+      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
+      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
+      <DebugAllEnabled>false</DebugAllEnabled>
+      <RunAsTest>true</RunAsTest>
+      <method v="2" />
+    </configuration>
     <configuration name="LoginPageTest.invalidEmailShouldDisplayValidationMessage" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
       <ExternalSystemSettings>
         <option name="executionName" />
@@ -220,37 +249,13 @@
       <RunAsTest>true</RunAsTest>
       <method v="2" />
     </configuration>
-    <configuration name="LoginPageTest.validEmailWithEmptyPasswordShouldDisplayPasswordValidationMessage" type="GradleRunConfiguration" factoryName="Gradle" temporary="true">
-      <ExternalSystemSettings>
-        <option name="executionName" />
-        <option name="externalProjectPath" value="$PROJECT_DIR$" />
-        <option name="externalSystemIdString" value="GRADLE" />
-        <option name="scriptParameters" value="" />
-        <option name="taskDescriptions">
-          <list />
-        </option>
-        <option name="taskNames">
-          <list>
-            <option value=":test" />
-            <option value="--tests" />
-            <option value="&quot;sel.automation.practice.tests.LoginPageTest.validEmailWithEmptyPasswordShouldDisplayPasswordValidationMessage&quot;" />
-          </list>
-        </option>
-        <option name="vmOptions" />
-      </ExternalSystemSettings>
-      <ExternalSystemDebugServerProcess>false</ExternalSystemDebugServerProcess>
-      <ExternalSystemReattachDebugProcess>true</ExternalSystemReattachDebugProcess>
-      <DebugAllEnabled>false</DebugAllEnabled>
-      <RunAsTest>true</RunAsTest>
-      <method v="2" />
-    </configuration>
     <recent_temporary>
       <list>
         <item itemvalue="Gradle.LoginPageTest" />
+        <item itemvalue="Gradle.LoginPageTest.invalidEmailShouldDisplayValidationMessage" />
+        <item itemvalue="Gradle.LoginPageTest.invalidCredentialsShouldDisplayLoginErrorMessage" />
         <item itemvalue="Gradle.LoginPageTest.emailValidationMessageShouldDisappearAfterCorrection" />
         <item itemvalue="Gradle.LoginPageTest.emptyEmailWithValidPasswordShouldDisplayEmailValidationMessage" />
-        <item itemvalue="Gradle.LoginPageTest.validEmailWithEmptyPasswordShouldDisplayPasswordValidationMessage" />
-        <item itemvalue="Gradle.LoginPageTest.invalidEmailShouldDisplayValidationMessage" />
       </list>
     </recent_temporary>
   </component>
@@ -355,7 +360,15 @@
       <option name="project" value="LOCAL" />
       <updated>1797701590203</updated>
     </task>
-    <option name="localTasksCounter" value="13" />
+    <task id="LOCAL-00013" summary="update LoginPageTest">
+      <option name="closed" value="true" />
+      <created>1797759622993</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1797759622993</updated>
+    </task>
+    <option name="localTasksCounter" value="14" />
     <servers />
   </component>
   <component name="Vcs.Log.Tabs.Properties">
@@ -382,6 +395,18 @@
     <MESSAGE value="update BaseTest.java" />
     <MESSAGE value="update еуые" />
     <MESSAGE value="add tests" />
-    <option name="LAST_COMMIT_MESSAGE" value="add tests" />
+    <MESSAGE value="update LoginPageTest" />
+    <option name="LAST_COMMIT_MESSAGE" value="update LoginPageTest" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/test/java/sel/automation/practice/tests/LoginPageTest.java</url>
+          <line>174</line>
+          <option name="timeStamp" value="1" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
   </component>
 </project>

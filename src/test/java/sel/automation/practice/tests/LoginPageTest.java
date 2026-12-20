@@ -1,6 +1,7 @@
 package sel.automation.practice.tests;
 
 import org.junit.jupiter.api.Test;
+import sel.automation.practice.components.Helper;
 import sel.automation.practice.pages.LoginPage;
 import sel.automation.practice.pages.MainPage;
 
@@ -12,6 +13,10 @@ class LoginPageTest extends BaseTest {
     private static final String REQUIRED_FIELD_MESSAGE = "This is a required field.";
     private static final String INVALID_EMAIL_MESSAGE =
             "Please enter a valid email address (Ex: johndoe@domain.com).";
+    private static final String INVALID_CREDENTIALS_MESSAGE =
+            "The account sign-in was incorrect or your account is disabled temporarily. Please wait and try again later.";
+
+    private final Helper hp = new Helper();
 
     @Test
     void loginPageShouldDisplayLoginForm() {
@@ -87,7 +92,7 @@ class LoginPageTest extends BaseTest {
 
         LoginPage loginPage = page(LoginPage.class);
 
-        loginPage.setEmail("invalid-email");
+        loginPage.setEmail(hp.generateRandomString(11));
         loginPage.clickSignIn();
 
         assertEquals(
@@ -102,7 +107,7 @@ class LoginPageTest extends BaseTest {
 
         LoginPage loginPage = page(LoginPage.class);
 
-        loginPage.setEmail("test@example.com");
+        loginPage.setEmail(hp.generateValidEmail());
         loginPage.clickSignIn();
 
         assertAll(
@@ -144,7 +149,7 @@ class LoginPageTest extends BaseTest {
 
         LoginPage loginPage = page(LoginPage.class);
 
-        loginPage.setEmail("invalid-email");
+        loginPage.setEmail(hp.generateRandomString(8));
         loginPage.clickSignIn();
 
         assertEquals(
@@ -152,12 +157,28 @@ class LoginPageTest extends BaseTest {
                 loginPage.getEmailValidationMessage()
         );
 
-        loginPage.setEmail("test@example.com");
+        loginPage.setEmail(hp.generateValidEmail());
         loginPage.clickSignIn();
 
         assertFalse(
                 loginPage.isEmailValidationMessageDisplayed(),
                 "Email validation message should disappear after correction"
+        );
+    }
+
+    @Test
+    void invalidCredentialsShouldDisplayLoginErrorMessage() {
+        MainPage.openHomePage().clickSignIn();
+
+        LoginPage loginPage = page(LoginPage.class);
+
+        loginPage.setEmail(hp.generateValidEmail())
+                .setPassword(hp.generateRandomString(11))
+                .clickSignIn();
+
+        assertEquals(
+                INVALID_CREDENTIALS_MESSAGE,
+                loginPage.getLoginErrorMessage()
         );
     }
 }
