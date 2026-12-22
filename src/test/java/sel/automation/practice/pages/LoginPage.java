@@ -1,9 +1,9 @@
 package sel.automation.practice.pages;
 
 import com.codeborne.selenide.Condition;
+import com.codeborne.selenide.SelenideElement;
 
-import static com.codeborne.selenide.Condition.text;
-import static com.codeborne.selenide.Condition.visible;
+import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selenide.*;
 
 public class LoginPage {
@@ -39,7 +39,10 @@ public class LoginPage {
     }
 
     public void clickSignIn() {
-        $(SIGN_IN_BUTTON).click();
+        $(SIGN_IN_BUTTON)
+                .shouldBe(visible)
+                .shouldBe(enabled)
+                .click();
     }
 
     public String getEmailValue() {

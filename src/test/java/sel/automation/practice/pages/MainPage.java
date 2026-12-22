@@ -1,6 +1,5 @@
 package sel.automation.practice.pages;
 
-import com.codeborne.selenide.ScrollIntoViewOptions;
 import com.codeborne.selenide.SelenideElement;
 
 import static com.codeborne.selenide.Condition.*;
@@ -42,7 +41,9 @@ public class MainPage {
     }
 
     public void clickCustomerMenu() {
-        $(CUSTOMER_MENU).click();
+        $("[data-action='customer-menu-toggle']")
+                .shouldBe(visible)
+                .click();
     }
 
     public boolean isCustomerMenuDisplayed() {
