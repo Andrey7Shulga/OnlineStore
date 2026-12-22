@@ -1,6 +1,11 @@
 package sel.automation.practice.pages;
 
-import static com.codeborne.selenide.Condition.text;
+import com.codeborne.selenide.ScrollIntoViewOptions;
+import com.codeborne.selenide.SelenideElement;
+
+import static com.codeborne.selenide.Condition.*;
+import static com.codeborne.selenide.ScrollIntoViewOptions.Block.center;
+import static com.codeborne.selenide.ScrollIntoViewOptions.instant;
 import static com.codeborne.selenide.Selenide.*;
 
 public class MainPage {
@@ -54,5 +59,50 @@ public class MainPage {
 
     public boolean isSignOutLinkDisplayed() {
         return $x(SIGN_OUT_LINK_XPATH).isDisplayed();
+    }
+
+    public MainPage addProductToCart(String productName) {
+        SelenideElement addToCartButton = $x(
+                "//li[.//a[normalize-space()='" + productName + "']]" +
+                        "//button[@class='action tocart primary']"
+        );
+
+        addToCartButton
+                .shouldBe(visible)
+                .shouldBe(enabled)
+                .scrollIntoView(instant().block(center));
+
+        SelenideElement productForm = addToCartButton.closest("form")
+                .shouldBe(visible);
+
+        productForm.submit();
+
+        return this;
+    }
+
+    public MainPage hoverMenuItem(String menuItemName) {
+        $("#store\\.menu").shouldBe(visible);
+
+        SelenideElement menuItem = $$("#store\\.menu .navigation li > a")
+                .findBy(exactText(menuItemName))
+                .shouldBe(visible);
+
+        menuItem.hover();
+
+        menuItem.parent()
+                .$(".submenu")
+                .shouldBe(visible);
+
+        return this;
+    }
+
+    public MainPage clickMenuItem(String menuItemName) {
+        SelenideElement subMenuItem = $$("#store\\.menu .navigation .submenu a")
+                .findBy(exactText(menuItemName))
+                .shouldBe(visible);
+
+        subMenuItem.click();
+
+        return this;
     }
 }
