@@ -12,7 +12,8 @@ public class CreateAccountPage {
     private static final String PASSWORD_FIELD = "#password";
     private static final String PASSWORD_CONFIRMATION_FIELD = "#password-confirmation";
     private static final String CREATE_ACCOUNT_BUTTON = "button.submit";
-    private static final String SUCCESS_MESSAGE = ".message-success";
+    private static final String ACCOUNT_DASHBOARD = "body.account.customer-account-index";
+    private static final String SIGN_OUT_LINK = "a[href*='/customer/account/logout/']";
 
     public static CreateAccountPage openCreateAccountPage() {
         open(CREATE_ACCOUNT_URL);
@@ -46,9 +47,5 @@ public class CreateAccountPage {
 
     public void clickCreateAccount() {
         $(CREATE_ACCOUNT_BUTTON).click();
-    }
-
-    public String getSuccessMessage() {
-        return $(SUCCESS_MESSAGE).getText();
     }
 }

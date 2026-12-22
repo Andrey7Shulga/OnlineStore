@@ -3,10 +3,11 @@ package sel.automation.practice.tests;
 import org.junit.jupiter.api.Test;
 import sel.automation.practice.components.Helper;
 import sel.automation.practice.dto.TestUser;
+import sel.automation.practice.pages.AccountDashboardPage;
 import sel.automation.practice.pages.LoginPage;
 import sel.automation.practice.pages.MainPage;
 
-import static com.codeborne.selenide.Selenide.page;
+import static com.codeborne.selenide.Selenide.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class RegisteredCustomerTest extends RegisteredCustomerBaseTest {
@@ -14,7 +15,14 @@ public class RegisteredCustomerTest extends RegisteredCustomerBaseTest {
     @Test
     void shouldLoginWithRegisteredCustomer() {
         loginAsRegisteredCustomer();
-        assertCustomerIsLoggedIn(registeredUser, page(MainPage.class));
+
+        AccountDashboardPage accountDashboardPage = new AccountDashboardPage();
+
+        assertTrue(
+                accountDashboardPage.getAccountInformation()
+                        .contains(registeredUser.email()),
+                "Account dashboard should display registered customer's email"
+        );
     }
 
     @Test
@@ -69,20 +77,25 @@ public class RegisteredCustomerTest extends RegisteredCustomerBaseTest {
     private void loginAsRegisteredCustomer() {
         MainPage.openHomePage().clickSignIn();
 
-        page(LoginPage.class)
+        LoginPage loginPage = new LoginPage();
+
+        loginPage
                 .setEmail(registeredUser.email())
-                .setPassword(registeredUser.password())
-                .clickSignIn();
+                .setPassword(registeredUser.password());
+
+        loginPage.clickSignIn();
+
+        open("https://demo.mage-os.org/customer/account/");
     }
 
     private void assertCustomerIsLoggedIn(TestUser registeredUser, MainPage mainPage) {
-        assertEquals(
-                "Welcome, " + registeredUser.firstName() + " " + registeredUser.lastName() + "!",
-                mainPage.getLoggedInCustomerName(),
+        assertTrue(
+                mainPage.isCustomerLoggedIn(registeredUser.email()),
                 "Registered customer should be logged in"
         );
 
         mainPage.clickCustomerMenu();
+
         assertTrue(
                 mainPage.isSignOutLinkDisplayed(),
                 "Sign Out link should be displayed for logged-in customer"

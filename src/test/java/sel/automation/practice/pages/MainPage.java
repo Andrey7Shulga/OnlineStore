@@ -14,8 +14,7 @@ public class MainPage {
     private static final String CUSTOMER_LOGIN = "a[href*='customer/account/login']";
     private static final String CUSTOMER_LOGOUT = "a[href*='customer/account/logout']";
     private static final String SIGN_IN_LINK = ".authorization-link a";
-    private static final String SIGN_OUT_LINK_XPATH =
-            "//div[@class='customer-menu' and @aria-hidden='false']//a[normalize-space()='Sign Out']";
+    private static final String SIGN_OUT_LINK = ".customer-welcome a[href*='/customer/account/logout/']";
 
     public static MainPage openHomePage() {
         open(BASE_URL);
@@ -34,16 +33,21 @@ public class MainPage {
         $(CUSTOMER_LOGIN).click();
     }
 
-    public String getLoggedInCustomerName() {
-        return $(".logged-in")
-                .shouldHave(text("Welcome"))
-                .getText();
+    public boolean isCustomerLoggedIn(String email) {
+        return $(".block-dashboard-info .box-information .box-content")
+                .shouldBe(visible)
+                .getText()
+                .contains(email);
     }
 
     public void clickCustomerMenu() {
         $("[data-action='customer-menu-toggle']")
                 .shouldBe(visible)
                 .click();
+
+        $(".customer-menu")
+                .shouldBe(visible)
+                .shouldHave(attribute("aria-hidden", "false"));
     }
 
     public boolean isCustomerMenuDisplayed() {
@@ -59,7 +63,7 @@ public class MainPage {
     }
 
     public boolean isSignOutLinkDisplayed() {
-        return $x(SIGN_OUT_LINK_XPATH).isDisplayed();
+        return $(SIGN_OUT_LINK).isDisplayed();
     }
 
     public MainPage addProductToCart(String productName) {
@@ -105,5 +109,19 @@ public class MainPage {
         subMenuItem.click();
 
         return this;
+    }
+
+    public void printCustomerWelcomeHtml() {
+        System.out.println(
+                "CUSTOMER WELCOME HTML:\n"
+                        + $(".customer-welcome").getAttribute("outerHTML")
+        );
+    }
+
+    public void printCustomerGreetingHtml() {
+        System.out.println(
+                "CUSTOMER GREETING HTML:\n"
+                        + $(".greet.welcome").getAttribute("outerHTML")
+        );
     }
 }

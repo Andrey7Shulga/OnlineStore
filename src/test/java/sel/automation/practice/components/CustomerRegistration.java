@@ -1,9 +1,10 @@
 package sel.automation.practice.components;
 
+import com.codeborne.selenide.WebDriverRunner;
 import sel.automation.practice.dto.TestUser;
 import sel.automation.practice.pages.CreateAccountPage;
 
-import static com.codeborne.selenide.Selenide.page;
+import static com.codeborne.selenide.Selenide.$;
 
 public class CustomerRegistration {
 
@@ -23,8 +24,7 @@ public class CustomerRegistration {
     }
 
     public static boolean isRegistrationSuccessful() {
-        return page(CreateAccountPage.class)
-                .getSuccessMessage()
-                .contains("Thank you for registering");
+        return WebDriverRunner.url().contains("/customer/account/")
+                && $("a[href*='/customer/account/logout/']").exists();
     }
 }

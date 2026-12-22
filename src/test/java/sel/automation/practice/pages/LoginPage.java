@@ -1,16 +1,15 @@
 package sel.automation.practice.pages;
 
 import com.codeborne.selenide.Condition;
-import com.codeborne.selenide.SelenideElement;
 
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selenide.*;
 
 public class LoginPage {
 
-    private static final String EMAIL_FIELD = "#email";
-    private static final String PASSWORD_FIELD = "#password";
-    private static final String SIGN_IN_BUTTON = "button.login";
+    private static final String EMAIL_FIELD = ".login-container #email";
+    private static final String PASSWORD_FIELD = ".login-container #password";
+    private static final String SIGN_IN_BUTTON = ".login-container #send2";
     private static final String SHOW_PASSWORD_CHECKBOX = "#show-password";
     private static final String EMAIL_VALIDATION_MESSAGE = "#email-error";
     private static final String PASSWORD_VALIDATION_MESSAGE = "#password-error";
@@ -41,8 +40,9 @@ public class LoginPage {
     public void clickSignIn() {
         $(SIGN_IN_BUTTON)
                 .shouldBe(visible)
-                .shouldBe(enabled)
-                .click();
+                .shouldBe(enabled);
+
+        $(SIGN_IN_BUTTON).click();
     }
 
     public String getEmailValue() {
