@@ -1,6 +1,7 @@
 package sel.automation.practice.pages;
 
 import com.codeborne.selenide.SelenideElement;
+import com.codeborne.selenide.WebDriverRunner;
 
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.ScrollIntoViewOptions.Block.center;
@@ -86,17 +87,18 @@ public class MainPage {
     }
 
     public MainPage hoverMenuItem(String menuItemName) {
-        $("#store\\.menu").shouldBe(visible);
-
         SelenideElement menuItem = $$("#store\\.menu .navigation li > a")
                 .findBy(exactText(menuItemName))
                 .shouldBe(visible);
+        SelenideElement submenu = menuItem.parent().$(".submenu");
 
-        SelenideElement menuItemContainer = menuItem.parent();
+        menuItem.scrollIntoView(instant().block(center));
 
-        menuItemContainer.hover();
+        $("#store\\.menu").shouldBe(visible);
 
-        menuItemContainer.$(".submenu").shouldBe(visible);
+        actions().moveToElement(menuItem).perform();
+
+        submenu.shouldBe(visible);
 
         return this;
     }
