@@ -1,5 +1,6 @@
 package sel.automation.practice.tests;
 
+import com.codeborne.selenide.WebDriverRunner;
 import org.junit.jupiter.api.Test;
 import sel.automation.practice.pages.CartPage;
 import sel.automation.practice.pages.LoginPage;
@@ -17,16 +18,7 @@ public class DemoCustomerTest extends BaseTest {
     void shouldAddProductToCartForDemoCustomer() {
         loginAsDemoCustomer();
 
-        MainPage mainPage = page(MainPage.class);
-
-        mainPage
-                .hoverMenuItem("Gear")
-                .clickMenuItem("Bags")
-                .addProductToCart("Fusion Backpack");
-
-        $(".page.messages").shouldHave(
-                text("You added Fusion Backpack to your shopping cart.")
-        );
+        addFusionBackpackToCart();
 
         $(".showcart").click();
 
@@ -35,14 +27,9 @@ public class DemoCustomerTest extends BaseTest {
 
     @Test
     void shouldDisplayProductAndQuantityInCartForDemoCustomer() {
-        shouldClearCartForDemoCustomer();
+        clearCartForDemoCustomer();
 
-        MainPage mainPage = page(MainPage.class);
-
-        mainPage
-                .hoverMenuItem("Gear")
-                .clickMenuItem("Bags")
-                .addProductToCart("Fusion Backpack");
+        addFusionBackpackToCart();
 
         CartPage cartPage = page(CartPage.class);
 
@@ -54,13 +41,7 @@ public class DemoCustomerTest extends BaseTest {
 
     @Test
     void shouldClearCartForDemoCustomer() {
-        loginAsDemoCustomer();
-
-        ShoppingCartPage shoppingCartPage = page(ShoppingCartPage.class);
-
-        shoppingCartPage
-                .openCart()
-                .emptyCart();
+        clearCartForDemoCustomer();
 
         $(".cart-empty")
                 .shouldBe(visible)
@@ -76,5 +57,29 @@ public class DemoCustomerTest extends BaseTest {
                 .setEmail("roni_cost@example.com")
                 .setPassword("roni_cost3@example.com")
                 .clickSignIn();
+    }
+
+    private MainPage addFusionBackpackToCart() {
+        MainPage mainPage = page(MainPage.class);
+
+        mainPage
+                .hoverMenuItem("Gear")
+                .clickMenuItem("Bags")
+                .addProductToCart("Fusion Backpack");
+
+        $(".page.messages")
+                .shouldHave(text("You added Fusion Backpack to your shopping cart."));
+
+        return mainPage;
+    }
+
+    private void clearCartForDemoCustomer() {
+        loginAsDemoCustomer();
+
+        ShoppingCartPage shoppingCartPage = page(ShoppingCartPage.class);
+
+        shoppingCartPage
+                .openCart()
+                .emptyCart();
     }
 }

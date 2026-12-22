@@ -38,6 +38,8 @@ public class ShoppingCartPage {
             item.$("a.action.action-delete")
                     .shouldBe(visible)
                     .click();
+
+            item.should(disappear);
         }
 
         return this;

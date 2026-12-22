@@ -19,6 +19,7 @@ public class CartPage {
     public boolean isProductInCart(String productName) {
         return $$(".cart.item .product-item-name a")
                 .findBy(exactText(productName))
+                .shouldBe(visible)
                 .exists();
     }
 

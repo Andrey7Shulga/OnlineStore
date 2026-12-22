@@ -92,11 +92,11 @@ public class MainPage {
                 .findBy(exactText(menuItemName))
                 .shouldBe(visible);
 
-        menuItem.hover();
+        SelenideElement menuItemContainer = menuItem.parent();
 
-        menuItem.parent()
-                .$(".submenu")
-                .shouldBe(visible);
+        menuItemContainer.hover();
+
+        menuItemContainer.$(".submenu").shouldBe(visible);
 
         return this;
     }
