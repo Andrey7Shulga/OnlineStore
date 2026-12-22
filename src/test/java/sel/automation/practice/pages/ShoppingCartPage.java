@@ -1,5 +1,8 @@
 package sel.automation.practice.pages;
 
+import com.codeborne.selenide.Condition;
+import com.codeborne.selenide.SelenideElement;
+
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selenide.*;
 
@@ -16,10 +19,23 @@ public class ShoppingCartPage {
         return this;
     }
 
-    public ShoppingCartPage removeItemIfPresent() {
-        if (!$$(REMOVE_BUTTON).isEmpty()) {
-            $$(REMOVE_BUTTON)
-                    .first()
+    public ShoppingCartPage emptyCart() {
+        while (!$$(REMOVE_BUTTON).isEmpty()) {
+            SelenideElement removeButton = $$(REMOVE_BUTTON).first();
+
+            removeButton.shouldBe(visible).click();
+            removeButton.should(disappear);
+        }
+
+        return this;
+    }
+
+    public ShoppingCartPage removeItem(String productName) {
+        SelenideElement item = $$(".cart.item")
+                .findBy(Condition.text(productName));
+
+        if (item.exists()) {
+            item.$("a.action.action-delete")
                     .shouldBe(visible)
                     .click();
         }

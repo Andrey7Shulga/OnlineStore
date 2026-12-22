@@ -1,12 +1,15 @@
 package sel.automation.practice.tests;
 
 import org.junit.jupiter.api.Test;
+import sel.automation.practice.pages.CartPage;
 import sel.automation.practice.pages.LoginPage;
 import sel.automation.practice.pages.MainPage;
 import sel.automation.practice.pages.ShoppingCartPage;
 
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selenide.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class DemoCustomerTest extends BaseTest {
 
@@ -31,6 +34,25 @@ public class DemoCustomerTest extends BaseTest {
     }
 
     @Test
+    void shouldDisplayProductAndQuantityInCartForDemoCustomer() {
+        shouldClearCartForDemoCustomer();
+
+        MainPage mainPage = page(MainPage.class);
+
+        mainPage
+                .hoverMenuItem("Gear")
+                .clickMenuItem("Bags")
+                .addProductToCart("Fusion Backpack");
+
+        CartPage cartPage = page(CartPage.class);
+
+        cartPage.openFullCart();
+
+        assertTrue(cartPage.isProductInCart("Fusion Backpack"));
+        assertEquals("1", cartPage.getProductQuantity("Fusion Backpack"));
+    }
+
+    @Test
     void shouldClearCartForDemoCustomer() {
         loginAsDemoCustomer();
 
@@ -38,7 +60,7 @@ public class DemoCustomerTest extends BaseTest {
 
         shoppingCartPage
                 .openCart()
-                .removeItemIfPresent();
+                .emptyCart();
 
         $(".cart-empty")
                 .shouldBe(visible)
