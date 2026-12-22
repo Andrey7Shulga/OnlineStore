@@ -14,7 +14,7 @@ public class LoginPage {
     private static final String SHOW_PASSWORD_CHECKBOX = "#show-password";
     private static final String EMAIL_VALIDATION_MESSAGE = "#email-error";
     private static final String PASSWORD_VALIDATION_MESSAGE = "#password-error";
-    private static final String LOGIN_ERROR_MESSAGE = ".message-error";
+    private static final String LOGIN_ERROR_MESSAGE = "div[data-bind*='prepareMessageForHtml']";
 
     public boolean isEmailFieldDisplayed() {
         return $(EMAIL_FIELD).isDisplayed();
@@ -83,6 +83,8 @@ public class LoginPage {
     }
 
     public String getLoginErrorMessage() {
-        return $(LOGIN_ERROR_MESSAGE).getText();
+        return $(LOGIN_ERROR_MESSAGE)
+                .shouldBe(visible)
+                .getText();
     }
 }
