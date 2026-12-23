@@ -10,10 +10,10 @@ public class LoginPage {
 
     private static final String EMAIL_FIELD = ".login-container #email";
     private static final String PASSWORD_FIELD = ".login-container #password";
-    private static final String SIGN_IN_BUTTON = "button.action.login.primary";
+    private static final String SIGN_IN_BUTTON = ".login-container button.action.login.primary";
     private static final String SHOW_PASSWORD_CHECKBOX = "#show-password";
-    private static final String EMAIL_VALIDATION_MESSAGE = "#email-error";
-    private static final String PASSWORD_VALIDATION_MESSAGE = "#password-error";
+    private static final String EMAIL_VALIDATION_MESSAGE = ".login-container #email-error";
+    private static final String PASSWORD_VALIDATION_MESSAGE = ".login-container #password-error";
     private static final String LOGIN_ERROR_MESSAGE = "div[data-bind*='prepareMessageForHtml']";
 
     public boolean isEmailFieldDisplayed() {

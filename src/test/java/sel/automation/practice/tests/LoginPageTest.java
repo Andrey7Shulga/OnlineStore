@@ -15,6 +15,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class LoginPageTest extends BaseTest {
 
     private static final String TEST_PASSWORD = "TestPassword123";
+    private static final String INVALID_EMAIL = "invalid@email";
     private static final String REQUIRED_FIELD_MESSAGE = "This is a required field.";
     private static final String INVALID_EMAIL_MESSAGE =
             "Please enter a valid email address (Ex: johndoe@domain.com).";
@@ -89,7 +90,7 @@ class LoginPageTest extends BaseTest {
     @Test
     @DisplayName("Invalid email displays a validation message")
     void invalidEmailShouldDisplayValidationMessage() {
-        loginPage.setEmail(hp.generateRandomString(11));
+        loginPage.setEmail(INVALID_EMAIL);
         loginPage.clickSignIn();
 
         assertEquals(
@@ -137,7 +138,7 @@ class LoginPageTest extends BaseTest {
     @Test
     @DisplayName("Email validation message disappears after correction")
     void emailValidationMessageShouldDisappearAfterCorrection() {
-        loginPage.setEmail("invalid@email");
+        loginPage.setEmail(INVALID_EMAIL);
         loginPage.clickSignIn();
 
         assertEquals(
