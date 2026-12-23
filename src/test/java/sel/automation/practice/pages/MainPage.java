@@ -136,36 +136,21 @@ public class MainPage {
                         "[.//a[normalize-space()='" + productName + "']]"
         );
 
-        SelenideElement sizeOption = product
-                .$("[data-attribute-code='size'] .swatch-option");
+        //Choose a size
+        String size = getProductOptionName(product, "size");
 
-        sizeOption.shouldBe(visible).click();
-        sizeOption.shouldHave(attribute("aria-checked", "true"));
-
-        String size = sizeOption.getAttribute("data-option-label");
-
-        SelenideElement colorOption = product
-                .$("[data-attribute-code='color'] .swatch-option");
-
-        colorOption.shouldBe(visible).click();
-        colorOption.shouldHave(attribute("aria-checked", "true"));
-
-        String color = colorOption.getAttribute("data-option-label");
+        //Choose a color
+        String color = getProductOptionName(product, "color");
 
         return new ProductOptions(size, color);
     }
 
-    public void printCustomerWelcomeHtml() {
-        System.out.println(
-                "CUSTOMER WELCOME HTML:\n"
-                        + $(".customer-welcome").getAttribute("outerHTML")
-        );
-    }
+    private String getProductOptionName(SelenideElement product, String productOption) {
+        SelenideElement element = product
+                .$("[data-attribute-code='%s'] .swatch-option".formatted(productOption));
+        element.shouldBe(visible).click();
+        element.shouldHave(attribute("aria-checked", "true"));
 
-    public void printCustomerGreetingHtml() {
-        System.out.println(
-                "CUSTOMER GREETING HTML:\n"
-                        + $(".greet.welcome").getAttribute("outerHTML")
-        );
+        return element.getAttribute("data-option-label");
     }
 }
