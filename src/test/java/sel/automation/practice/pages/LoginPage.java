@@ -46,6 +46,13 @@ public class LoginPage {
         $(SIGN_IN_BUTTON).click();
     }
 
+    public void signInAs(String email, String password) {
+        setEmail(email)
+                .setPassword(password)
+                .clickSignIn();
+        $("a[href*='/customer/account/logout/']").should(exist);
+    }
+
     public String getEmailValue() {
         return $(EMAIL_FIELD).getValue();
     }

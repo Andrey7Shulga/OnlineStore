@@ -84,12 +84,7 @@ public class RegisteredCustomerTest extends RegisteredCustomerBaseTest {
         MainPage.openHomePage().clickSignIn();
 
         LoginPage loginPage = new LoginPage();
-
-        loginPage
-                .setEmail(registeredUser.email())
-                .setPassword(registeredUser.password());
-
-        loginPage.clickSignIn();
+        loginPage.signInAs(registeredUser.email(), registeredUser.password());
 
         open("https://demo.mage-os.org/customer/account/");
     }

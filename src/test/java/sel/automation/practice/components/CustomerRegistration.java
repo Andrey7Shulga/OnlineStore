@@ -4,7 +4,10 @@ import com.codeborne.selenide.WebDriverRunner;
 import sel.automation.practice.dto.TestUser;
 import sel.automation.practice.pages.CreateAccountPage;
 
+import static com.codeborne.selenide.Condition.exist;
 import static com.codeborne.selenide.Selenide.$;
+import static com.codeborne.selenide.Selenide.webdriver;
+import static com.codeborne.selenide.WebDriverConditions.urlContaining;
 
 public class CustomerRegistration {
 
@@ -23,8 +26,9 @@ public class CustomerRegistration {
                 .clickCreateAccount();
     }
 
-    public static boolean isRegistrationSuccessful() {
-        return WebDriverRunner.url().contains("/customer/account/")
-                && $("a[href*='/customer/account/logout/']").exists();
+    public static void waitForSuccessfulRegistration() {
+        $("a[href*='/customer/account/logout/']")
+                .should(exist.because(ACCOUNT_REGISTERED));
+        webdriver().shouldNotHave(urlContaining("/customer/account/create"));
     }
 }

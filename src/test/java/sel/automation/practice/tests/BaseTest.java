@@ -41,9 +41,7 @@ public class BaseTest {
         LoginPage loginPage = page(LoginPage.class);
 
         loginPage
-                .setEmail("roni_cost@example.com")
-                .setPassword("roni_cost3@example.com")
-                .clickSignIn();
+                .signInAs("roni_cost@example.com", "roni_cost3@example.com");
     }
 
     protected MainPage addFusionBackpackToCart() {

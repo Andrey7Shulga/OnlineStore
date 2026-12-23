@@ -17,10 +17,6 @@ class CreateAccountTest extends BaseTest {
     void shouldRegisterNewCustomerAccount() {
         TestUser user = new TestUserFactory().createTestUser();
         CustomerRegistration.register(user);
-
-        assertTrue(
-                CustomerRegistration.isRegistrationSuccessful(),
-                ACCOUNT_REGISTERED
-        );
+        CustomerRegistration.waitForSuccessfulRegistration();
     }
 }
