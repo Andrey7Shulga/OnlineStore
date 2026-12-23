@@ -1,6 +1,7 @@
 package sel.automation.practice.pages;
 
 import com.codeborne.selenide.Condition;
+import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.SelenideElement;
 
 import static com.codeborne.selenide.Condition.*;
@@ -9,6 +10,12 @@ import static com.codeborne.selenide.Selenide.*;
 public class CartPage {
 
     private final SelenideElement MINI_CART = $("#mini-cart");
+    private final SelenideElement cartItems = $("#shopping-cart-table");
+    private final SelenideElement productName = $(".product-item-name a");
+    private final SelenideElement productOptions = $(".product-item-details .item-options");
+    private final SelenideElement productQuantity = $("input[data-role='cart-item-qty']");
+    private final ElementsCollection optionNames = $$(".item-options dt");
+    private final ElementsCollection optionValues = $$(".item-options dd");
 
     public CartPage openMiniCart() {
         $(".showcart").click();

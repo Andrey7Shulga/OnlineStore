@@ -1,10 +1,12 @@
 package sel.automation.practice.pages;
 
+import com.codeborne.selenide.Condition;
 import com.codeborne.selenide.SelenideElement;
 import com.codeborne.selenide.WebDriverRunner;
 
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.ScrollIntoViewOptions.Block.center;
+import static com.codeborne.selenide.ScrollIntoViewOptions.Block.start;
 import static com.codeborne.selenide.ScrollIntoViewOptions.instant;
 import static com.codeborne.selenide.Selenide.*;
 
@@ -103,12 +105,41 @@ public class MainPage {
         return this;
     }
 
+    public MainPage hoverSubMenuItem(String menuItemName) {
+        SelenideElement menuItem = $$("#store\\.menu .navigation .submenu a")
+                .findBy(exactText(menuItemName))
+                .shouldBe(visible);
+
+        actions().moveToElement(menuItem).perform();
+
+        menuItem.parent().$(".submenu").shouldBe(visible);
+
+        return this;
+    }
+
     public MainPage clickMenuItem(String menuItemName) {
         SelenideElement subMenuItem = $$("#store\\.menu .navigation .submenu a")
                 .findBy(exactText(menuItemName))
                 .shouldBe(visible);
 
         subMenuItem.click();
+
+        return this;
+    }
+
+    public MainPage selectFirstProductOptions(String productName) {
+        SelenideElement product = $x(
+                "//li[.//a[normalize-space()='" + productName + "']]"
+        );
+
+        product.$$(".swatch-attribute-options")
+                .forEach(options -> {
+                    SelenideElement firstOption = options.$$(".swatch-option")
+                            .get(0);
+
+                    firstOption.shouldBe(visible).click();
+                    firstOption.shouldHave(attribute("aria-checked", "true"));
+                });
 
         return this;
     }

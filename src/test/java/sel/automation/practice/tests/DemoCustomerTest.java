@@ -48,6 +48,23 @@ public class DemoCustomerTest extends BaseTest {
                 .shouldHave(text("You have no items in your shopping cart."));
     }
 
+    @Test
+    void shouldAddConfigurableProductToCartForDemoCustomer() {
+        loginAsDemoCustomer();
+
+        MainPage mainPage = page(MainPage.class);
+
+        mainPage
+                .hoverMenuItem("Men")
+                .hoverSubMenuItem("Tops")
+                .clickMenuItem("Jackets")
+                .selectFirstProductOptions("Jupiter All-Weather Trainer")
+                .addProductToCart("Jupiter All-Weather Trainer");
+
+        $(".page.messages")
+                .shouldHave(text("You added Jupiter All-Weather Trainer to your shopping cart."));
+    }
+
     private void loginAsDemoCustomer() {
         MainPage.openHomePage().clickSignIn();
 
