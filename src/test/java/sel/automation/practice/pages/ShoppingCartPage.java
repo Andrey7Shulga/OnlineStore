@@ -25,6 +25,8 @@ public class ShoppingCartPage {
             removeButton.shouldBe(visible).click();
         }
 
+        $(EMPTY_CART_MESSAGE).shouldBe(visible);
+
         return this;
     }
 
@@ -32,6 +34,19 @@ public class ShoppingCartPage {
         $(PROCEED_TO_CHECKOUT_BUTTON)
                 .shouldBe(visible)
                 .click();
+    }
+
+    public void expandOrderSummaryItems() {
+        SelenideElement block = $(".opc-block-summary .items-in-cart");
+
+        // A widget installs the attribute while initializing
+        block.shouldHave(attribute("data-collapsible", "true"));
+
+        if (!block.has(cssClass("active"))) {
+            block.$(".title").click();
+        }
+
+        block.$(".content.minicart-items").shouldBe(visible);
     }
 
     public ShoppingCartPage removeItem(String productName) {

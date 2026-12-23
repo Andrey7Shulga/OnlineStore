@@ -37,9 +37,7 @@ public class CheckoutTest extends BaseTest {
         shoppingCartPage.proceedToCheckout();
 
         // Expand Order Summary to make product details visible for assertions.
-        $(".opc-block-summary .items-in-cart .title")
-                .shouldBe(visible)
-                .click();
+        shoppingCartPage.expandOrderSummaryItems();
 
         assertAll(
                 // Shipping Address
