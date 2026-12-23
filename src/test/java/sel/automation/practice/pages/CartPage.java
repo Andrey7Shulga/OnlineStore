@@ -42,4 +42,16 @@ public class CartPage {
         open("https://demo.mage-os.org/checkout/cart/");
         return this;
     }
+
+    public String getProductOption(String productName, String optionName) {
+        SelenideElement product = $$(".cart.item")
+                .findBy(text(productName));
+
+        return product.$$(".item-options dt")
+                .filterBy(exactText(optionName))
+                .first()
+                .shouldBe(visible)
+                .sibling(0)
+                .getText();
+    }
 }

@@ -1,9 +1,12 @@
 package sel.automation.practice.pages;
 
 import com.codeborne.selenide.Condition;
+import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.SelenideElement;
 import com.codeborne.selenide.WebDriverRunner;
+import sel.automation.practice.dto.ProductOptions;
 
+import static com.codeborne.selenide.CollectionCondition.sizeGreaterThanOrEqual;
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.ScrollIntoViewOptions.Block.center;
 import static com.codeborne.selenide.ScrollIntoViewOptions.Block.start;
@@ -127,21 +130,29 @@ public class MainPage {
         return this;
     }
 
-    public MainPage selectFirstProductOptions(String productName) {
+    public ProductOptions selectFirstProductOptions(String productName) {
         SelenideElement product = $x(
-                "//li[.//a[normalize-space()='" + productName + "']]"
+                "//div[contains(@class, 'product-item-info')]" +
+                        "[.//a[normalize-space()='" + productName + "']]"
         );
 
-        product.$$(".swatch-attribute-options")
-                .forEach(options -> {
-                    SelenideElement firstOption = options.$$(".swatch-option")
-                            .get(0);
+        SelenideElement sizeOption = product
+                .$("[data-attribute-code='size'] .swatch-option");
 
-                    firstOption.shouldBe(visible).click();
-                    firstOption.shouldHave(attribute("aria-checked", "true"));
-                });
+        sizeOption.shouldBe(visible).click();
+        sizeOption.shouldHave(attribute("aria-checked", "true"));
 
-        return this;
+        String size = sizeOption.getAttribute("data-option-label");
+
+        SelenideElement colorOption = product
+                .$("[data-attribute-code='color'] .swatch-option");
+
+        colorOption.shouldBe(visible).click();
+        colorOption.shouldHave(attribute("aria-checked", "true"));
+
+        String color = colorOption.getAttribute("data-option-label");
+
+        return new ProductOptions(size, color);
     }
 
     public void printCustomerWelcomeHtml() {

@@ -2,6 +2,7 @@ package sel.automation.practice.tests;
 
 import com.codeborne.selenide.WebDriverRunner;
 import org.junit.jupiter.api.Test;
+import sel.automation.practice.dto.ProductOptions;
 import sel.automation.practice.pages.CartPage;
 import sel.automation.practice.pages.LoginPage;
 import sel.automation.practice.pages.MainPage;
@@ -9,8 +10,7 @@ import sel.automation.practice.pages.ShoppingCartPage;
 
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selenide.*;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class DemoCustomerTest extends BaseTest {
 
@@ -50,19 +50,34 @@ public class DemoCustomerTest extends BaseTest {
 
     @Test
     void shouldAddConfigurableProductToCartForDemoCustomer() {
-        loginAsDemoCustomer();
+        clearCartForDemoCustomer();
 
         MainPage mainPage = page(MainPage.class);
 
         mainPage
                 .hoverMenuItem("Men")
                 .hoverSubMenuItem("Tops")
-                .clickMenuItem("Jackets")
-                .selectFirstProductOptions("Jupiter All-Weather Trainer")
-                .addProductToCart("Jupiter All-Weather Trainer");
+                .clickMenuItem("Jackets");
+
+        ProductOptions expectedOptions =
+                mainPage.selectFirstProductOptions("Jupiter All-Weather Trainer");
+
+        mainPage.addProductToCart("Jupiter All-Weather Trainer");
 
         $(".page.messages")
                 .shouldHave(text("You added Jupiter All-Weather Trainer to your shopping cart."));
+
+        CartPage cartPage = page(CartPage.class).openFullCart();
+
+        assertAll(
+                () -> assertTrue(cartPage.isProductInCart("Jupiter All-Weather Trainer")),
+                () -> assertEquals(expectedOptions.size(),
+                        cartPage.getProductOption("Jupiter All-Weather Trainer", "Size")),
+                () -> assertEquals(expectedOptions.color(),
+                        cartPage.getProductOption("Jupiter All-Weather Trainer", "Color")),
+                () -> assertEquals("1",
+                        cartPage.getProductQuantity("Jupiter All-Weather Trainer"))
+        );
     }
 
     private void loginAsDemoCustomer() {
