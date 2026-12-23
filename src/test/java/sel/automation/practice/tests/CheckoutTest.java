@@ -2,6 +2,7 @@ package sel.automation.practice.tests;
 
 import com.codeborne.selenide.SelenideElement;
 import org.junit.jupiter.api.Test;
+import sel.automation.practice.dto.ExpectedCheckoutData;
 import sel.automation.practice.pages.CartPage;
 import sel.automation.practice.pages.ShoppingCartPage;
 
@@ -14,13 +15,6 @@ public class CheckoutTest extends BaseTest {
 
     private static final String NEXT_BUTTON = "#shipping-method-buttons-container button[data-role='opc-continue']";
 
-    private record ExpectedCheckoutData(
-            String shippingAddress,
-            String shippingPrice,
-            String shippingMethodName,
-            String shippingCarrier
-    ) { }
-    
     @Test
     void shouldProceedToCheckoutForDemoCustomer() {
         clearCartForDemoCustomer();
@@ -132,7 +126,7 @@ public class CheckoutTest extends BaseTest {
 
                 // Shipping
                 () -> $(".opc-block-summary .totals.shipping .price")
-                        .shouldHave(exactText(data.shippingPrice)),
+                        .shouldHave(exactText(data.shippingPrice())),
 
                 // Item in Cart
                 () -> $(".opc-block-summary .product-item-name")
@@ -146,12 +140,12 @@ public class CheckoutTest extends BaseTest {
 
                 // Ship To
                 () -> $(".shipping-information .ship-to .shipping-information-content")
-                        .shouldHave(exactText(data.shippingAddress)),
+                        .shouldHave(exactText(data.shippingAddress())),
 
                 // Shipping Method
                 () -> $(".shipping-information .ship-via .value")
                         .shouldHave(exactText(
-                                data.shippingCarrier + " - " + data.shippingMethodName
+                                data.shippingCarrier() + " - " + data.shippingMethodName()
                         ))
         );
     }
