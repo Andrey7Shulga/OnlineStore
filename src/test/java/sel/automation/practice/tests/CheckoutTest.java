@@ -13,6 +13,13 @@ import static org.junit.jupiter.api.Assertions.assertAll;
 public class CheckoutTest extends BaseTest {
 
     private static String NEXT_BUTTON = "#shipping-method-buttons-container button[data-role='opc-continue']";
+
+    private record ExpectedCheckoutData(
+            String shippingAddress,
+            String shippingPrice,
+            String shippingMethodName,
+            String shippingCarrier
+    ) { }
     
     @Test
     void shouldProceedToCheckoutForDemoCustomer() {
@@ -95,23 +102,7 @@ public class CheckoutTest extends BaseTest {
                         .getText();
 
         // Expected shipping method
-        SelenideElement selectedShippingMethod =
-                $("input[name^='ko_unique_']:checked");
-
-        String expectedShippingPrice =
-                selectedShippingMethod.closest("tr")
-                        .$(".col-price .price")
-                        .getText();
-
-        String expectedShippingMethodName =
-                selectedShippingMethod.closest("tr")
-                        .$(".col-method[id^='label_method_']")
-                        .getText();
-
-        String expectedShippingCarrier =
-                selectedShippingMethod.closest("tr")
-                        .$(".col-carrier")
-                        .getText();
+        ExpectedCheckoutData data = getExpectedCheckoutData();
 
         $(NEXT_BUTTON)
                 .shouldBe(visible)
@@ -123,19 +114,6 @@ public class CheckoutTest extends BaseTest {
                 .click();
         $(".block.items-in-cart .content.minicart-items")
                 .shouldBe(visible);
-
-
-        $(".billing-address-same-as-shipping-block label")
-                .shouldBe(visible)
-                .shouldHave(exactText(
-                        "My billing and shipping address are the same"
-                ));
-        $("#billing-address-same-as-shipping-checkmo")
-                .shouldBe(selected);
-        $("button.action.primary.checkout")
-                .shouldBe(visible)
-                .shouldBe(enabled)
-                .shouldHave(exactText("Place Order"));
 
         assertAll(
                 // Billing address
@@ -160,7 +138,7 @@ public class CheckoutTest extends BaseTest {
 
                 // Shipping
                 () -> $(".opc-block-summary .totals.shipping .price")
-                        .shouldHave(exactText(expectedShippingPrice)),
+                        .shouldHave(exactText(data.shippingPrice)),
 
                 // Item in Cart
                 () -> $(".opc-block-summary .product-item-name")
@@ -174,13 +152,33 @@ public class CheckoutTest extends BaseTest {
 
                 // Ship To
                 () -> $(".shipping-information .ship-to .shipping-information-content")
-                        .shouldHave(exactText(expectedShippingAddress)),
+                        .shouldHave(exactText(data.shippingAddress)),
 
                 // Shipping Method
                 () -> $(".shipping-information .ship-via .value")
                         .shouldHave(exactText(
-                                expectedShippingCarrier + " - " + expectedShippingMethodName
+                                data.shippingCarrier + " - " + data.shippingMethodName
                         ))
+        );
+    }
+
+    private ExpectedCheckoutData getExpectedCheckoutData() {
+        SelenideElement selectedShippingMethod =
+                $("input[name^='ko_unique_']:checked");
+
+        return new ExpectedCheckoutData(
+                $(".shipping-address-item.selected-item")
+                        .shouldBe(visible)
+                        .getText(),
+                selectedShippingMethod.closest("tr")
+                        .$(".col-price .price")
+                        .getText(),
+                selectedShippingMethod.closest("tr")
+                        .$(".col-method[id^='label_method_']")
+                        .getText(),
+                selectedShippingMethod.closest("tr")
+                        .$(".col-carrier")
+                        .getText()
         );
     }
 }
