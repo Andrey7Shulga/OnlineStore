@@ -7,6 +7,7 @@ import sel.automation.practice.components.Helper;
 import sel.automation.practice.pages.LoginPage;
 import sel.automation.practice.pages.MainPage;
 
+import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.page;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -136,7 +137,7 @@ class LoginPageTest extends BaseTest {
     @Test
     @DisplayName("Email validation message disappears after correction")
     void emailValidationMessageShouldDisappearAfterCorrection() {
-        loginPage.setEmail(hp.generateRandomString(8));
+        loginPage.setEmail("invalid@email");
         loginPage.clickSignIn();
 
         assertEquals(
@@ -147,10 +148,8 @@ class LoginPageTest extends BaseTest {
         loginPage.setEmail(hp.generateValidEmail());
         loginPage.clickSignIn();
 
-        assertFalse(
-                loginPage.isEmailValidationMessageDisplayed(),
-                "Email validation message should disappear after correction"
-        );
+        loginPage.getEmailValidationMessageElement()
+                .shouldNotBe(visible);
     }
 
     @Test
