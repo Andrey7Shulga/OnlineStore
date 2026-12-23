@@ -9,9 +9,7 @@ import static com.codeborne.selenide.Selenide.*;
 public class ShoppingCartPage {
 
     private static final String CART_URL = "https://demo.mage-os.org/checkout/cart/";
-
     private static final String REMOVE_BUTTON = "a.action.action-delete";
-
     private static final String EMPTY_CART_MESSAGE = ".cart-empty";
 
     public ShoppingCartPage openCart() {
