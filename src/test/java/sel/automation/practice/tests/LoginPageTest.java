@@ -1,6 +1,7 @@
 package sel.automation.practice.tests;
 
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import sel.automation.practice.components.Helper;
 import sel.automation.practice.pages.LoginPage;
@@ -9,6 +10,7 @@ import sel.automation.practice.pages.MainPage;
 import static com.codeborne.selenide.Selenide.page;
 import static org.junit.jupiter.api.Assertions.*;
 
+@DisplayName("Login Page Tests")
 class LoginPageTest extends BaseTest {
 
     private static final String TEST_PASSWORD = "TestPassword123";
@@ -28,6 +30,7 @@ class LoginPageTest extends BaseTest {
     }
 
     @Test
+    @DisplayName("Login page displays all required form elements")
     void loginPageShouldDisplayLoginForm() {
         assertAll(
                 () -> assertTrue(loginPage.isEmailFieldDisplayed()),
@@ -37,6 +40,7 @@ class LoginPageTest extends BaseTest {
     }
 
     @Test
+    @DisplayName("Login form accepts email and password")
     void loginFormShouldAcceptCredentials() {
         String email = "test@example.com";
         String password = TEST_PASSWORD;
@@ -52,6 +56,7 @@ class LoginPageTest extends BaseTest {
     }
 
     @Test
+    @DisplayName("Show password checkbox reveals the password")
     void showPasswordCheckboxShouldRevealPassword() {
         loginPage.setPassword(TEST_PASSWORD);
         loginPage.showPassword();
@@ -64,6 +69,7 @@ class LoginPageTest extends BaseTest {
     }
 
     @Test
+    @DisplayName("Empty login form displays required field messages")
     void emptyLoginFormShouldDisplayValidationMessages() {
         loginPage.clickSignIn();
 
@@ -80,6 +86,7 @@ class LoginPageTest extends BaseTest {
     }
 
     @Test
+    @DisplayName("Invalid email displays a validation message")
     void invalidEmailShouldDisplayValidationMessage() {
         loginPage.setEmail(hp.generateRandomString(11));
         loginPage.clickSignIn();
@@ -91,6 +98,7 @@ class LoginPageTest extends BaseTest {
     }
 
     @Test
+    @DisplayName("Valid email with empty password displays password validation")
     void validEmailWithEmptyPasswordShouldDisplayPasswordValidationMessage() {
         loginPage.setEmail(hp.generateValidEmail());
         loginPage.clickSignIn();
@@ -108,6 +116,7 @@ class LoginPageTest extends BaseTest {
     }
 
     @Test
+    @DisplayName("Empty email with valid password displays email validation")
     void emptyEmailWithValidPasswordShouldDisplayEmailValidationMessage() {
         loginPage.setPassword(TEST_PASSWORD);
         loginPage.clickSignIn();
@@ -125,6 +134,7 @@ class LoginPageTest extends BaseTest {
     }
 
     @Test
+    @DisplayName("Email validation message disappears after correction")
     void emailValidationMessageShouldDisappearAfterCorrection() {
         loginPage.setEmail(hp.generateRandomString(8));
         loginPage.clickSignIn();
@@ -144,6 +154,7 @@ class LoginPageTest extends BaseTest {
     }
 
     @Test
+    @DisplayName("Invalid credentials display a login error message")
     void invalidCredentialsShouldDisplayLoginErrorMessage() {
         loginPage.setEmail(hp.generateValidEmail())
                 .setPassword(hp.generateRandomString(11))

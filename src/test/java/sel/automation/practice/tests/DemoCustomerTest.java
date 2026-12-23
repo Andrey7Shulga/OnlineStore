@@ -1,5 +1,6 @@
 package sel.automation.practice.tests;
 
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import sel.automation.practice.dto.ProductOptions;
 import sel.automation.practice.pages.CartPage;
@@ -9,11 +10,13 @@ import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selenide.*;
 import static org.junit.jupiter.api.Assertions.*;
 
+@DisplayName("Demo Customer Tests")
 public class DemoCustomerTest extends BaseTest {
 
     private static final String CONFIGURABLE_PRODUCT = "Jupiter All-Weather Trainer";
 
     @Test
+    @DisplayName("Demo customer can add a product to the cart")
     void shouldAddProductToCartForDemoCustomer() {
         loginAsDemoCustomer();
 
@@ -25,6 +28,7 @@ public class DemoCustomerTest extends BaseTest {
     }
 
     @Test
+    @DisplayName("Cart displays the correct product and quantity")
     void shouldDisplayProductAndQuantityInCartForDemoCustomer() {
         clearCartForDemoCustomer();
 
@@ -39,6 +43,7 @@ public class DemoCustomerTest extends BaseTest {
     }
 
     @Test
+    @DisplayName("Demo customer can clear the cart")
     void shouldClearCartForDemoCustomer() {
         clearCartForDemoCustomer();
 
@@ -48,6 +53,7 @@ public class DemoCustomerTest extends BaseTest {
     }
 
     @Test
+    @DisplayName("Demo customer can add a configurable product with selected options")
     void shouldAddConfigurableProductToCartForDemoCustomer() {
         clearCartForDemoCustomer();
 
