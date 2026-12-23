@@ -12,7 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertAll;
 
 public class CheckoutTest extends BaseTest {
 
-    private static String NEXT_BUTTON = "#shipping-method-buttons-container button[data-role='opc-continue']";
+    private static final String NEXT_BUTTON = "#shipping-method-buttons-container button[data-role='opc-continue']";
 
     private record ExpectedCheckoutData(
             String shippingAddress,
@@ -95,13 +95,7 @@ public class CheckoutTest extends BaseTest {
                 .shouldBe(visible)
                 .click();
 
-        // Expected shipping address
-        String expectedShippingAddress =
-                $(".shipping-address-item.selected-item")
-                        .shouldBe(visible)
-                        .getText();
-
-        // Expected shipping method
+        // Expected shipping data
         ExpectedCheckoutData data = getExpectedCheckoutData();
 
         $(NEXT_BUTTON)
