@@ -21,6 +21,7 @@ java {
 
 dependencies {
     testImplementation 'com.codeborne:selenide:7.19.1'
+    testImplementation 'io.qameta.allure:allure-selenide:2.35.6'
     testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
     testImplementation 'org.apache.commons:commons-math3:3.5'
