@@ -182,19 +182,21 @@ public class CheckoutTest extends BaseTest {
                 .click();
 
         // Verify successful order placement.
-        $(".checkout-success")
-                .shouldBe(visible);
+        assertAll(
+                () -> $(".checkout-success")
+                        .shouldBe(visible),
 
-        $(".page-title")
-                .shouldHave(exactText("Thank you for your purchase!"));
+                () -> $(".page-title .base")
+                        .shouldHave(exactText("Thank you for your purchase!")),
 
-        $(".checkout-success .order-number")
-                .shouldBe(visible)
-                .shouldHave(matchText("\\d{9}"));
+                () -> $(".checkout-success .order-number")
+                        .shouldBe(visible)
+                        .shouldHave(matchText("\\d{9}")),
 
-        $(".checkout-success a.action.continue")
-                .shouldBe(visible)
-                .shouldHave(exactText("Continue Shopping"));
+                () -> $(".checkout-success a.action.continue")
+                        .shouldBe(visible)
+                        .shouldHave(exactText("Continue Shopping"))
+        );
     }
 
     private ExpectedCheckoutData getExpectedCheckoutData() {
