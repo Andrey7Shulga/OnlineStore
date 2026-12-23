@@ -156,6 +156,47 @@ public class CheckoutTest extends BaseTest {
         );
     }
 
+    @Test
+    void shouldPlaceOrderForDemoCustomer() {
+        clearCartForDemoCustomer();
+
+        addFusionBackpackToCart();
+
+        CartPage cartPage = page(CartPage.class);
+        cartPage.openFullCart();
+
+        ShoppingCartPage shoppingCartPage = page(ShoppingCartPage.class);
+        shoppingCartPage.proceedToCheckout();
+
+        $("input[value='flatrate_flatrate']")
+                .shouldBe(visible)
+                .click();
+
+        $(NEXT_BUTTON)
+                .shouldBe(visible)
+                .click();
+
+        $("button.action.primary.checkout")
+                .shouldBe(visible)
+                .shouldBe(enabled)
+                .click();
+
+        // Verify successful order placement.
+        $(".checkout-success")
+                .shouldBe(visible);
+
+        $(".page-title")
+                .shouldHave(exactText("Thank you for your purchase!"));
+
+        $(".checkout-success .order-number")
+                .shouldBe(visible)
+                .shouldHave(matchText("\\d{9}"));
+
+        $(".checkout-success a.action.continue")
+                .shouldBe(visible)
+                .shouldHave(exactText("Continue Shopping"));
+    }
+
     private ExpectedCheckoutData getExpectedCheckoutData() {
         SelenideElement selectedShippingMethod =
                 $("input[name^='ko_unique_']:checked");
