@@ -1,5 +1,6 @@
 package sel.automation.practice.tests;
 
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import sel.automation.practice.components.Helper;
 import sel.automation.practice.dto.TestUser;
@@ -10,9 +11,11 @@ import sel.automation.practice.pages.MainPage;
 import static com.codeborne.selenide.Selenide.*;
 import static org.junit.jupiter.api.Assertions.*;
 
+@DisplayName("Registered Customer Tests")
 public class RegisteredCustomerTest extends RegisteredCustomerBaseTest {
 
     @Test
+    @DisplayName("Registered customer can log in successfully")
     void shouldLoginWithRegisteredCustomer() {
         loginAsRegisteredCustomer();
 
@@ -26,6 +29,7 @@ public class RegisteredCustomerTest extends RegisteredCustomerBaseTest {
     }
 
     @Test
+    @DisplayName("Registered customer can log out successfully")
     void shouldLogoutRegisteredCustomer() {
         loginAsRegisteredCustomer();
 
@@ -46,6 +50,7 @@ public class RegisteredCustomerTest extends RegisteredCustomerBaseTest {
     }
 
     @Test
+    @DisplayName("Registered customer can log in again after logout")
     void shouldLoginAgainAfterLogout() {
         loginAsRegisteredCustomer();
 
@@ -59,6 +64,7 @@ public class RegisteredCustomerTest extends RegisteredCustomerBaseTest {
     }
 
     @Test
+    @DisplayName("Registered customer cannot log in with an incorrect password")
     void shouldNotLoginWithIncorrectPassword() {
         MainPage.openHomePage().clickSignIn();
         LoginPage loginPage = page(LoginPage.class);
