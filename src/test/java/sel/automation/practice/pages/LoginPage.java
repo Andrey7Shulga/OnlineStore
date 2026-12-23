@@ -40,10 +40,8 @@ public class LoginPage {
 
     public void clickSignIn() {
         $(SIGN_IN_BUTTON)
-                .shouldBe(visible)
-                .shouldBe(enabled);
-
-        $(SIGN_IN_BUTTON).click();
+                .shouldBe(visible, enabled)
+                .click();
     }
 
     public void signInAs(String email, String password) {
