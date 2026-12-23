@@ -23,6 +23,14 @@ public class CartPage {
                 .getValue();
     }
 
+    public String getProductPrice(String productName) {
+        return $$(".cart.item")
+                .findBy(Condition.text(productName))
+                .$(".col.price .price")
+                .shouldBe(visible)
+                .getText();
+    }
+
     public CartPage openFullCart() {
         open("https://demo.mage-os.org/checkout/cart/");
         return this;

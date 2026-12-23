@@ -11,6 +11,7 @@ public class ShoppingCartPage {
     private static final String CART_URL = "https://demo.mage-os.org/checkout/cart/";
     private static final String REMOVE_BUTTON = "a.action.action-delete";
     private static final String EMPTY_CART_MESSAGE = ".cart-empty";
+    private static final String PROCEED_TO_CHECKOUT_BUTTON = "button[data-role='proceed-to-checkout']";
 
     public ShoppingCartPage openCart() {
         open(CART_URL);
@@ -25,6 +26,12 @@ public class ShoppingCartPage {
         }
 
         return this;
+    }
+
+    public void proceedToCheckout() {
+        $(PROCEED_TO_CHECKOUT_BUTTON)
+                .shouldBe(visible)
+                .click();
     }
 
     public ShoppingCartPage removeItem(String productName) {
