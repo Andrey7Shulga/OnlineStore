@@ -1,6 +1,5 @@
 package sel.automation.practice.tests;
 
-import com.codeborne.selenide.WebDriverRunner;
 import org.junit.jupiter.api.Test;
 import sel.automation.practice.dto.ProductOptions;
 import sel.automation.practice.pages.CartPage;
@@ -8,12 +7,16 @@ import sel.automation.practice.pages.LoginPage;
 import sel.automation.practice.pages.MainPage;
 import sel.automation.practice.pages.ShoppingCartPage;
 
+
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selenide.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class DemoCustomerTest extends BaseTest {
 
+    private static final String CONFIGURABLE_PRODUCT = "Jupiter All-Weather Trainer";
+    private static final String NON_CONFIGURABLE_PRODUCT = "Fusion Backpack";
+    
     @Test
     void shouldAddProductToCartForDemoCustomer() {
         loginAsDemoCustomer();
@@ -35,8 +38,8 @@ public class DemoCustomerTest extends BaseTest {
 
         cartPage.openFullCart();
 
-        assertTrue(cartPage.isProductInCart("Fusion Backpack"));
-        assertEquals("1", cartPage.getProductQuantity("Fusion Backpack"));
+        assertTrue(cartPage.isProductInCart(NON_CONFIGURABLE_PRODUCT));
+        assertEquals("1", cartPage.getProductQuantity(NON_CONFIGURABLE_PRODUCT));
     }
 
     @Test
@@ -60,23 +63,23 @@ public class DemoCustomerTest extends BaseTest {
                 .clickMenuItem("Jackets");
 
         ProductOptions expectedOptions =
-                mainPage.selectFirstProductOptions("Jupiter All-Weather Trainer");
+                mainPage.selectFirstProductOptions(CONFIGURABLE_PRODUCT);
 
-        mainPage.addProductToCart("Jupiter All-Weather Trainer");
+        mainPage.addProductToCart(CONFIGURABLE_PRODUCT);
 
         $(".page.messages")
-                .shouldHave(text("You added Jupiter All-Weather Trainer to your shopping cart."));
+                .shouldHave(text(productIsAdded(CONFIGURABLE_PRODUCT)));
 
         CartPage cartPage = page(CartPage.class).openFullCart();
 
         assertAll(
-                () -> assertTrue(cartPage.isProductInCart("Jupiter All-Weather Trainer")),
+                () -> assertTrue(cartPage.isProductInCart(CONFIGURABLE_PRODUCT)),
                 () -> assertEquals(expectedOptions.size(),
-                        cartPage.getProductOption("Jupiter All-Weather Trainer", "Size")),
+                        cartPage.getProductOption(CONFIGURABLE_PRODUCT, "Size")),
                 () -> assertEquals(expectedOptions.color(),
-                        cartPage.getProductOption("Jupiter All-Weather Trainer", "Color")),
+                        cartPage.getProductOption(CONFIGURABLE_PRODUCT, "Color")),
                 () -> assertEquals("1",
-                        cartPage.getProductQuantity("Jupiter All-Weather Trainer"))
+                        cartPage.getProductQuantity(CONFIGURABLE_PRODUCT))
         );
     }
 
@@ -97,10 +100,10 @@ public class DemoCustomerTest extends BaseTest {
         mainPage
                 .hoverMenuItem("Gear")
                 .clickMenuItem("Bags")
-                .addProductToCart("Fusion Backpack");
+                .addProductToCart(NON_CONFIGURABLE_PRODUCT);
 
         $(".page.messages")
-                .shouldHave(text("You added Fusion Backpack to your shopping cart."));
+                .shouldHave(text(productIsAdded(NON_CONFIGURABLE_PRODUCT)));
 
         return mainPage;
     }
@@ -113,5 +116,9 @@ public class DemoCustomerTest extends BaseTest {
         shoppingCartPage
                 .openCart()
                 .emptyCart();
+    }
+
+    private String productIsAdded(String productName) {
+        return "You added %s to your shopping cart.".formatted(productName);
     }
 }

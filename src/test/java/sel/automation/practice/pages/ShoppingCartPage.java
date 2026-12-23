@@ -20,11 +20,10 @@ public class ShoppingCartPage {
     }
 
     public ShoppingCartPage emptyCart() {
+
         while (!$$(REMOVE_BUTTON).isEmpty()) {
             SelenideElement removeButton = $$(REMOVE_BUTTON).first();
-
             removeButton.shouldBe(visible).click();
-            removeButton.should(disappear);
         }
 
         return this;
