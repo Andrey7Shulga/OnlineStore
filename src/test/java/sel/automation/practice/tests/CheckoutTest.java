@@ -1,6 +1,7 @@
 package sel.automation.practice.tests;
 
 import com.codeborne.selenide.SelenideElement;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import sel.automation.practice.dto.ExpectedCheckoutData;
 import sel.automation.practice.pages.CartPage;
@@ -11,11 +12,13 @@ import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selenide.*;
 import static org.junit.jupiter.api.Assertions.assertAll;
 
+@DisplayName("Checkout Tests")
 public class CheckoutTest extends BaseTest {
 
     private static final String NEXT_BUTTON = "#shipping-method-buttons-container button[data-role='opc-continue']";
 
     @Test
+    @DisplayName("Demo customer can proceed to checkout")
     void shouldProceedToCheckoutForDemoCustomer() {
         clearCartForDemoCustomer();
 
@@ -68,6 +71,7 @@ public class CheckoutTest extends BaseTest {
     }
 
     @Test
+    @DisplayName("Demo customer can select fixed rate shipping")
     void shouldSelectFixedShippingMethodForDemoCustomer() {
         clearCartForDemoCustomer();
 
@@ -151,6 +155,7 @@ public class CheckoutTest extends BaseTest {
     }
 
     @Test
+    @DisplayName("Demo customer can place an order successfully")
     void shouldPlaceOrderForDemoCustomer() {
         clearCartForDemoCustomer();
 
