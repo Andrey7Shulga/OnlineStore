@@ -11,6 +11,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class LoginPageTest extends BaseTest {
 
+    private static final String TEST_PASSWORD = "TestPassword123";
     private static final String REQUIRED_FIELD_MESSAGE = "This is a required field.";
     private static final String INVALID_EMAIL_MESSAGE =
             "Please enter a valid email address (Ex: johndoe@domain.com).";
@@ -38,7 +39,7 @@ class LoginPageTest extends BaseTest {
     @Test
     void loginFormShouldAcceptCredentials() {
         String email = "test@example.com";
-        String password = "TestPassword123";
+        String password = TEST_PASSWORD;
 
         loginPage
                 .setEmail(email)
@@ -52,7 +53,7 @@ class LoginPageTest extends BaseTest {
 
     @Test
     void showPasswordCheckboxShouldRevealPassword() {
-        loginPage.setPassword("TestPassword123");
+        loginPage.setPassword(TEST_PASSWORD);
         loginPage.showPassword();
 
         assertEquals(
@@ -108,7 +109,7 @@ class LoginPageTest extends BaseTest {
 
     @Test
     void emptyEmailWithValidPasswordShouldDisplayEmailValidationMessage() {
-        loginPage.setPassword("TestPassword123");
+        loginPage.setPassword(TEST_PASSWORD);
         loginPage.clickSignIn();
 
         assertAll(

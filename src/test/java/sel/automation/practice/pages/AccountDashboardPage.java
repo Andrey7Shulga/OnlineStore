@@ -12,8 +12,7 @@ import static com.codeborne.selenide.Selenide.$;
 public class AccountDashboardPage {
 
     // Locator for the Account Information section containing the customer's name and email.
-    private static final String ACCOUNT_EMAIL =
-            ".block-dashboard-info .box-information .box-content p";
+    private static final String ACCOUNT_EMAIL = ".block-dashboard-info .box-information .box-content p";
 
     /**
      * Returns the text displayed in the Account Information section.
