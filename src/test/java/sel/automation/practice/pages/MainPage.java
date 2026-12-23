@@ -58,6 +58,8 @@ public class MainPage {
 
     public void clickSignOut() {
         $(CUSTOMER_LOGOUT).click();
+        $(SIGN_IN_LINK).shouldBe(visible);
+        $(CUSTOMER_MENU).shouldNotBe(visible);
     }
 
     public boolean isSignInLinkDisplayed() {
