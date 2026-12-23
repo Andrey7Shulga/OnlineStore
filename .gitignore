@@ -2,5 +2,4 @@
 build/
 target/
 
-.idea/workspace.xml
-
+.idea/
