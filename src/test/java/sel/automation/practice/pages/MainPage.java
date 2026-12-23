@@ -1,15 +1,10 @@
 package sel.automation.practice.pages;
 
-import com.codeborne.selenide.Condition;
-import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.SelenideElement;
-import com.codeborne.selenide.WebDriverRunner;
 import sel.automation.practice.dto.ProductOptions;
 
-import static com.codeborne.selenide.CollectionCondition.sizeGreaterThanOrEqual;
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.ScrollIntoViewOptions.Block.center;
-import static com.codeborne.selenide.ScrollIntoViewOptions.Block.start;
 import static com.codeborne.selenide.ScrollIntoViewOptions.instant;
 import static com.codeborne.selenide.Selenide.*;
 
@@ -21,6 +16,7 @@ public class MainPage {
     private static final String CUSTOMER_LOGOUT = "a[href*='customer/account/logout']";
     private static final String SIGN_IN_LINK = ".authorization-link a";
     private static final String SIGN_OUT_LINK = ".customer-welcome a[href*='/customer/account/logout/']";
+    private static final String STORE_SUBMENU = "#store\\.menu .navigation .submenu a";
 
     public static MainPage openHomePage() {
         open(BASE_URL);
@@ -109,7 +105,7 @@ public class MainPage {
     }
 
     public MainPage hoverSubMenuItem(String menuItemName) {
-        SelenideElement menuItem = $$("#store\\.menu .navigation .submenu a")
+        SelenideElement menuItem = $$(STORE_SUBMENU)
                 .findBy(exactText(menuItemName))
                 .shouldBe(visible);
 
@@ -121,7 +117,7 @@ public class MainPage {
     }
 
     public MainPage clickMenuItem(String menuItemName) {
-        SelenideElement subMenuItem = $$("#store\\.menu .navigation .submenu a")
+        SelenideElement subMenuItem = $$(STORE_SUBMENU)
                 .findBy(exactText(menuItemName))
                 .shouldBe(visible);
 
