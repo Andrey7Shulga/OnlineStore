@@ -111,7 +111,38 @@ public class ShoppingCartPage {
                 .shouldHave(size(2));
     }
 
+    public void billingAddressShouldHaveText(String text) {
+        elementShouldHaveExactText(".billing-address-same-as-shipping-block label", text);
+    }
 
+    public void buttonActionShouldHaveText(String text) {
+        elementShouldHaveExactText("button.action.primary.checkout", text);
+    }
+
+    public void summaryShouldHaveExpectedPrice(String price) {
+        elementShouldHaveExactText(".opc-block-summary .totals.sub .price", price);
+    }
+
+    public void summaryShouldHaveShippingPrice(String price) {
+        elementShouldHaveExactText(".opc-block-summary .totals.shipping .price", price);
+    }
+
+    public void miniCardShouldHaveProductPrice(String price) {
+        elementShouldHaveExactText(".opc-block-summary .minicart-items .subtotal .price", price);
+    }
+
+    public void shippingInformationShouldHaveAddress(String address) {
+        elementShouldHaveExactText(".shipping-information .ship-to .shipping-information-content", address);
+    }
+
+    public void shippingInformationShouldHaveMethod(String text) {
+        elementShouldHaveExactText(".shipping-information .ship-via .value", text);
+    }
+
+    public void billingAddressShouldBeSelected() {
+        $("#billing-address-same-as-shipping-checkmo")
+                .shouldBe(selected);
+    }
 
     public ExpectedCheckoutData getExpectedCheckoutData() {
         SelenideElement selectedShippingMethod =
@@ -137,5 +168,11 @@ public class ShoppingCartPage {
         $(cssLocator)
                 .shouldBe(visible)
                 .shouldHave(text(text));
+    }
+
+    private void elementShouldHaveExactText(String cssLocator, String text) {
+        $(cssLocator)
+                .shouldBe(visible, enabled)
+                .shouldHave(exactText(text));
     }
 }

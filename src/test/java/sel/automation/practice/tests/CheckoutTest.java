@@ -85,48 +85,30 @@ public class CheckoutTest extends BaseTest {
 
         assertAll(
                 // Billing address
-                () -> $(".billing-address-same-as-shipping-block label")
-                        .shouldBe(visible)
-                        .shouldHave(exactText(
-                                "My billing and shipping address are the same"
-                        )),
-
-                () -> $("#billing-address-same-as-shipping-checkmo")
-                        .shouldBe(selected),
+                () -> shoppingCartPage.billingAddressShouldHaveText("My billing and shipping address are the same"),
+                shoppingCartPage::billingAddressShouldBeSelected,
 
                 // Place Order Button
-                () -> $("button.action.primary.checkout")
-                        .shouldBe(visible)
-                        .shouldBe(enabled)
-                        .shouldHave(exactText("Place Order")),
+                () -> shoppingCartPage.buttonActionShouldHaveText("Place Order"),
 
                 // Cart Subtotal
-                () -> $(".opc-block-summary .totals.sub .price")
-                        .shouldHave(exactText(expectedPrice)),
+                () -> shoppingCartPage.summaryShouldHaveExpectedPrice(expectedPrice),
 
                 // Shipping
-                () -> $(".opc-block-summary .totals.shipping .price")
-                        .shouldHave(exactText(data.shippingPrice())),
+                () -> shoppingCartPage.summaryShouldHaveShippingPrice(data.shippingPrice()),
 
                 // Item in Cart
-                () -> $(".opc-block-summary .product-item-name")
-                        .shouldHave(exactText(NON_CONFIGURABLE_PRODUCT)),
-
-                () -> $(".opc-block-summary .details-qty .value")
-                        .shouldHave(exactText(expectedQuantity)),
-
-                () -> $(".opc-block-summary .minicart-items .subtotal .price")
-                        .shouldHave(exactText(expectedPrice)),
+                () -> shoppingCartPage.summaryShouldHaveProductName(NON_CONFIGURABLE_PRODUCT),
+                () -> shoppingCartPage.summaryShouldHaveProductValue(expectedQuantity),
+                () -> shoppingCartPage.miniCardShouldHaveProductPrice(expectedPrice),
 
                 // Ship To
-                () -> $(".shipping-information .ship-to .shipping-information-content")
-                        .shouldHave(exactText(data.shippingAddress())),
+                () -> shoppingCartPage.shippingInformationShouldHaveAddress(data.shippingAddress()),
 
                 // Shipping Method
-                () -> $(".shipping-information .ship-via .value")
-                        .shouldHave(exactText(
-                                data.shippingCarrier() + " - " + data.shippingMethodName()
-                        ))
+                () -> shoppingCartPage.shippingInformationShouldHaveMethod(
+                        data.shippingCarrier() + " - " + data.shippingMethodName()
+                )
         );
     }
 
