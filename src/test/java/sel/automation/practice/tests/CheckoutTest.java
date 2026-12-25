@@ -6,7 +6,6 @@ import sel.automation.practice.dto.ExpectedCheckoutData;
 import sel.automation.practice.pages.CartPage;
 import sel.automation.practice.pages.ShoppingCartPage;
 
-import static com.codeborne.selenide.CollectionCondition.size;
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selenide.*;
 import static org.junit.jupiter.api.Assertions.assertAll;
@@ -40,30 +39,18 @@ public class CheckoutTest extends BaseTest {
 
         assertAll(
                 // Shipping Address
-                () -> $(".shipping-address-items .shipping-address-item.selected-item")
-                        .shouldBe(visible),
-
-                () -> $("button.action-show-popup")
-                        .shouldBe(visible)
-                        .shouldHave(text("New Address")),
+                shoppingCartPage::shippingAddressShouldBeVisible,
+                () -> shoppingCartPage.newAddressShouldHaveText("New Address"),
 
                 // Order Summary
-                () -> $(".opc-block-summary .product-item-name")
-                        .shouldHave(text(NON_CONFIGURABLE_PRODUCT)),
-
-                () -> $(".opc-block-summary .details-qty .value")
-                        .shouldHave(text(expectedQuantity)),
-
-                () -> $(".opc-block-summary .subtotal .price")
-                        .shouldHave(text(expectedPrice)),
+                () -> shoppingCartPage.summaryShouldHaveProductName(NON_CONFIGURABLE_PRODUCT),
+                () -> shoppingCartPage.summaryShouldHaveProductValue(expectedQuantity),
+                () -> shoppingCartPage.summaryShouldHaveProductPrice(expectedPrice),
 
                 // Shipping Methods
-                () -> $$(".checkout-shipping-method input[type='radio']")
-                        .shouldHave(size(2)),
+                () -> shoppingCartPage.shippingMethodShouldHaveSize(2),
 
-                () -> $(NEXT_BUTTON)
-                        .shouldBe(visible)
-                        .shouldHave(text("Next"))
+                () -> shoppingCartPage.nextButtonShouldHaveText("Next")
         );
     }
 

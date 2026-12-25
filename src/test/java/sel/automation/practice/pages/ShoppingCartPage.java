@@ -5,6 +5,7 @@ import sel.automation.practice.dto.ExpectedCheckoutData;
 
 import java.util.Objects;
 
+import static com.codeborne.selenide.CollectionCondition.size;
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selenide.*;
 
@@ -80,6 +81,38 @@ public class ShoppingCartPage {
         block.$(".content.minicart-items").shouldBe(visible);
     }
 
+    public void shippingAddressShouldBeVisible() {
+        $(".shipping-address-items .shipping-address-item.selected-item")
+                .shouldBe(visible);
+    }
+
+    public void newAddressShouldHaveText(String text) {
+        elementShouldHaveText("button.action-show-popup", text);
+    }
+
+    public void summaryShouldHaveProductName(String name) {
+        elementShouldHaveText(".opc-block-summary .product-item-name", name);
+    }
+
+    public void summaryShouldHaveProductValue(String value) {
+        elementShouldHaveText(".opc-block-summary .details-qty .value", value);
+    }
+
+    public void summaryShouldHaveProductPrice(String price) {
+        elementShouldHaveText(".opc-block-summary .subtotal .price", price);
+    }
+
+    public void nextButtonShouldHaveText(String name) {
+        elementShouldHaveText(NEXT_BUTTON, name);
+    }
+
+    public void shippingMethodShouldHaveSize(Integer size) {
+        $$(".checkout-shipping-method input[type='radio']")
+                .shouldHave(size(2));
+    }
+
+
+
     public ExpectedCheckoutData getExpectedCheckoutData() {
         SelenideElement selectedShippingMethod =
                 $("input[name^='ko_unique_']:checked");
@@ -98,5 +131,11 @@ public class ShoppingCartPage {
                         .$(".col-carrier")
                         .getText()
         );
+    }
+
+    private void elementShouldHaveText(String cssLocator, String text) {
+        $(cssLocator)
+                .shouldBe(visible)
+                .shouldHave(text(text));
     }
 }
