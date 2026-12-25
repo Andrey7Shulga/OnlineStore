@@ -38,6 +38,12 @@ public class ShoppingCartPage {
                 .shouldBe(visible);
     }
 
+    public void checkOutButtonClick() {
+        $("button.action.primary.checkout")
+                .shouldBe(enabled, visible)
+                .click();
+    }
+
     public void flatRateClick() {
         $("input[value='flatrate_flatrate']")
                 .shouldBe(visible)

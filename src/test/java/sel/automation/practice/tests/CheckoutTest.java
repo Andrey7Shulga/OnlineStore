@@ -1,6 +1,5 @@
 package sel.automation.practice.tests;
 
-import com.codeborne.selenide.SelenideElement;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import sel.automation.practice.dto.ExpectedCheckoutData;
@@ -158,15 +157,8 @@ public class CheckoutTest extends BaseTest {
         shoppingCartPage.proceedToCheckout();
 
         shoppingCartPage.flatRateClick();
-
-        $(NEXT_BUTTON)
-                .shouldBe(visible)
-                .click();
-
-        $("button.action.primary.checkout")
-                .shouldBe(visible)
-                .shouldBe(enabled)
-                .click();
+        shoppingCartPage.nextButton().click();
+        shoppingCartPage.checkOutButtonClick();
 
         // Verify successful order placement.
         assertAll(
