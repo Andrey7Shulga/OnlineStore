@@ -16,6 +16,7 @@ public class ShoppingCartPage {
     private static final String EMPTY_CART_MESSAGE = ".cart-empty";
     private static final String PROCEED_TO_CHECKOUT_BUTTON = "button[data-role='proceed-to-checkout']";
     private static final String NEXT_BUTTON = "#shipping-method-buttons-container button[data-role='opc-continue']";
+    private static final String CHECKOUT_BUTTON = "button.action.primary.checkout";
 
     public ShoppingCartPage openCart() {
         open(CART_URL);
@@ -40,7 +41,7 @@ public class ShoppingCartPage {
     }
 
     public void checkOutButtonClick() {
-        $("button.action.primary.checkout")
+        $(CHECKOUT_BUTTON)
                 .shouldBe(enabled, visible)
                 .click();
     }
@@ -116,7 +117,7 @@ public class ShoppingCartPage {
     }
 
     public void buttonActionShouldHaveText(String text) {
-        elementShouldHaveExactText("button.action.primary.checkout", text);
+        elementShouldHaveExactText(CHECKOUT_BUTTON, text);
     }
 
     public void summaryShouldHaveExpectedPrice(String price) {
