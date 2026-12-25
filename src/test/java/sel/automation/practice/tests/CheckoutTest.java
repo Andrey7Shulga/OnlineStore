@@ -87,23 +87,15 @@ public class CheckoutTest extends BaseTest {
         ShoppingCartPage shoppingCartPage = page(ShoppingCartPage.class);
         shoppingCartPage.proceedToCheckout();
 
-        $("input[value='flatrate_flatrate']")
-                .shouldBe(visible)
-                .click();
+        shoppingCartPage.flatRateClick();
 
         // Expected shipping data
-        ExpectedCheckoutData data = getExpectedCheckoutData();
+        ExpectedCheckoutData data = shoppingCartPage.getExpectedCheckoutData();
 
-        $(NEXT_BUTTON)
-                .shouldBe(visible)
-                .click();
+        shoppingCartPage.nextButton().click();
 
         // Expand the "Items in Cart" section to display product details.
-        $(".block.items-in-cart .title")
-                .shouldBe(visible)
-                .click();
-        $(".block.items-in-cart .content.minicart-items")
-                .shouldBe(visible);
+        shoppingCartPage.expandItemsInCartSection();
 
         assertAll(
                 // Billing address
@@ -165,9 +157,7 @@ public class CheckoutTest extends BaseTest {
         ShoppingCartPage shoppingCartPage = page(ShoppingCartPage.class);
         shoppingCartPage.proceedToCheckout();
 
-        $("input[value='flatrate_flatrate']")
-                .shouldBe(visible)
-                .click();
+        shoppingCartPage.flatRateClick();
 
         $(NEXT_BUTTON)
                 .shouldBe(visible)
@@ -193,26 +183,6 @@ public class CheckoutTest extends BaseTest {
                 () -> $(".checkout-success a.action.continue")
                         .shouldBe(visible)
                         .shouldHave(exactText("Continue Shopping"))
-        );
-    }
-
-    private ExpectedCheckoutData getExpectedCheckoutData() {
-        SelenideElement selectedShippingMethod =
-                $("input[name^='ko_unique_']:checked");
-
-        return new ExpectedCheckoutData(
-                $(".shipping-address-item.selected-item")
-                        .shouldBe(visible)
-                        .getText(),
-                selectedShippingMethod.closest("tr")
-                        .$(".col-price .price")
-                        .getText(),
-                selectedShippingMethod.closest("tr")
-                        .$(".col-method[id^='label_method_']")
-                        .getText(),
-                selectedShippingMethod.closest("tr")
-                        .$(".col-carrier")
-                        .getText()
         );
     }
 }

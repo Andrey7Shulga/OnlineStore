@@ -1,7 +1,9 @@
 package sel.automation.practice.pages;
 
-import com.codeborne.selenide.Condition;
 import com.codeborne.selenide.SelenideElement;
+import sel.automation.practice.dto.ExpectedCheckoutData;
+
+import java.util.Objects;
 
 import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selenide.*;
@@ -12,6 +14,7 @@ public class ShoppingCartPage {
     private static final String REMOVE_BUTTON = "a.action.action-delete";
     private static final String EMPTY_CART_MESSAGE = ".cart-empty";
     private static final String PROCEED_TO_CHECKOUT_BUTTON = "button[data-role='proceed-to-checkout']";
+    private static final String NEXT_BUTTON = "#shipping-method-buttons-container button[data-role='opc-continue']";
 
     public ShoppingCartPage openCart() {
         open(CART_URL);
@@ -28,6 +31,28 @@ public class ShoppingCartPage {
         $(EMPTY_CART_MESSAGE).shouldBe(visible);
 
         return this;
+    }
+
+    public SelenideElement nextButton() {
+        return $(NEXT_BUTTON)
+                .shouldBe(visible);
+    }
+
+    public void flatRateClick() {
+        $("input[value='flatrate_flatrate']")
+                .shouldBe(visible)
+                .click();
+    }
+
+    public void expandItemsInCartSection() {
+        SelenideElement element = $(".block.items-in-cart .title");
+        element.shouldBe(visible);
+
+        String isExpanded = element.getAttribute("aria-expanded");
+        if (!Objects.equals(isExpanded, "true")) { element.click(); }
+
+        $(".block.items-in-cart .content.minicart-items")
+                .shouldBe(visible);
     }
 
     public void proceedToCheckout() {
@@ -49,24 +74,23 @@ public class ShoppingCartPage {
         block.$(".content.minicart-items").shouldBe(visible);
     }
 
-    public ShoppingCartPage removeItem(String productName) {
-        SelenideElement item = $$(".cart.item")
-                .findBy(Condition.text(productName));
+    public ExpectedCheckoutData getExpectedCheckoutData() {
+        SelenideElement selectedShippingMethod =
+                $("input[name^='ko_unique_']:checked");
 
-        if (item.exists()) {
-            item.$("a.action.action-delete")
-                    .shouldBe(visible)
-                    .click();
-
-            item.should(disappear);
-        }
-
-        return this;
-    }
-
-    public boolean isCartEmpty() {
-        return $(EMPTY_CART_MESSAGE).exists()
-                && $(EMPTY_CART_MESSAGE).isDisplayed();
+        return new ExpectedCheckoutData(
+                $(".shipping-address-item.selected-item")
+                        .shouldBe(visible)
+                        .getText(),
+                selectedShippingMethod.closest("tr")
+                        .$(".col-price .price")
+                        .getText(),
+                selectedShippingMethod.closest("tr")
+                        .$(".col-method[id^='label_method_']")
+                        .getText(),
+                selectedShippingMethod.closest("tr")
+                        .$(".col-carrier")
+                        .getText()
+        );
     }
 }
-

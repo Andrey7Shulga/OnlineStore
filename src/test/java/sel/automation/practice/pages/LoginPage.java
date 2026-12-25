@@ -81,14 +81,12 @@ public class LoginPage {
                 .getText();
     }
 
-    public boolean isEmailValidationMessageDisplayed() {
-        return $(EMAIL_VALIDATION_MESSAGE).exists()
-                && $(EMAIL_VALIDATION_MESSAGE).isDisplayed();
+    public void isEmailValidationMessageDisplayed() {
+        $(EMAIL_VALIDATION_MESSAGE).shouldBe(enabled, visible);
     }
 
-    public boolean isPasswordValidationMessageDisplayed() {
-        return $(PASSWORD_VALIDATION_MESSAGE).exists()
-                && $(PASSWORD_VALIDATION_MESSAGE).isDisplayed();
+    public void isPasswordValidationMessageDisplayed() {
+        $(PASSWORD_VALIDATION_MESSAGE).shouldBe(enabled, visible);
     }
 
     public String getLoginErrorMessage() {

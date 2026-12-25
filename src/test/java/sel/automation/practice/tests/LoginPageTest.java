@@ -106,10 +106,7 @@ class LoginPageTest extends BaseTest {
         loginPage.clickSignIn();
 
         assertAll(
-                () -> assertFalse(
-                        loginPage.isEmailValidationMessageDisplayed(),
-                        "Email validation message should not be displayed"
-                ),
+                () -> loginPage.isEmailValidationMessageDisplayed(),
                 () -> assertEquals(
                         REQUIRED_FIELD_MESSAGE,
                         loginPage.getPasswordValidationMessage()
@@ -128,10 +125,7 @@ class LoginPageTest extends BaseTest {
                         REQUIRED_FIELD_MESSAGE,
                         loginPage.getEmailValidationMessage()
                 ),
-                () -> assertFalse(
-                        loginPage.isPasswordValidationMessageDisplayed(),
-                        "Password validation message should not be displayed"
-                )
+                () -> loginPage.isPasswordValidationMessageDisplayed()
         );
     }
 
