@@ -7,6 +7,7 @@ import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.ScrollIntoViewOptions.Block.center;
 import static com.codeborne.selenide.ScrollIntoViewOptions.instant;
 import static com.codeborne.selenide.Selenide.*;
+import static com.codeborne.selenide.WebDriverConditions.urlContaining;
 
 public class MainPage {
 
@@ -25,6 +26,10 @@ public class MainPage {
 
     public String getPageTitle() {
         return title();
+    }
+
+    public void mainPageShouldHaveUrl() {
+        webdriver().shouldHave(urlContaining("/customer/account/login"));
     }
 
     public boolean isLogoDisplayed() {
