@@ -131,19 +131,10 @@ public class CheckoutTest extends BaseTest {
 
         // Verify successful order placement.
         assertAll(
-                () -> $(".checkout-success")
-                        .shouldBe(visible),
-
-                () -> $(".page-title .base")
-                        .shouldHave(exactText("Thank you for your purchase!")),
-
-                () -> $(".checkout-success .order-number")
-                        .shouldBe(visible)
-                        .shouldHave(matchText("\\d{9}")),
-
-                () -> $(".checkout-success a.action.continue")
-                        .shouldBe(visible)
-                        .shouldHave(exactText("Continue Shopping"))
+                shoppingCartPage::checkoutSuccessShouldBeVisible,
+                () -> shoppingCartPage.pageTitleShouldHaveText("Thank you for your purchase!"),
+                () -> shoppingCartPage.orderNumberShouldMatch("\\d{9}"),
+                () -> shoppingCartPage.continueShoppingButtonShouldHaveText("Continue Shopping")
         );
     }
 }

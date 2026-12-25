@@ -144,6 +144,28 @@ public class ShoppingCartPage {
                 .shouldBe(selected);
     }
 
+    public void checkoutSuccessShouldBeVisible() {
+        $(".checkout-success")
+                .shouldBe(visible);
+    }
+
+    public void orderNumberShouldMatch(String expectedPattern) {
+        $(".checkout-success .order-number")
+                .shouldBe(visible)
+                .shouldHave(matchText(expectedPattern));
+    }
+
+    public void continueShoppingButtonShouldHaveText(String text) {
+        elementShouldHaveExactText(
+                ".checkout-success a.action.continue",
+                text
+        );
+    }
+
+    public void pageTitleShouldHaveText(String text) {
+        elementShouldHaveExactText(".page-title .base", text);
+    }
+
     public ExpectedCheckoutData getExpectedCheckoutData() {
         SelenideElement selectedShippingMethod =
                 $("input[name^='ko_unique_']:checked");
