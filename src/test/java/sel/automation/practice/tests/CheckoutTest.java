@@ -6,7 +6,6 @@ import sel.automation.practice.dto.ExpectedCheckoutData;
 import sel.automation.practice.pages.CartPage;
 import sel.automation.practice.pages.ShoppingCartPage;
 
-import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selenide.*;
 import static org.junit.jupiter.api.Assertions.assertAll;
 
